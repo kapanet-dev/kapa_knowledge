@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-only
+title: '[질문] '
+body:
+- type: markdown
+  attributes:
+    value: '개인정보나 API 키·토큰·비밀번호 등 자격 증명을 게시하지 마세요. 검색 결과와 논의는 법적 검증 아님: 원문·판본과 미확인 사항을 따로 확인하세요.'
+- type: input
+  id: law-article
+  attributes:
+    label: 법령·조문
+    description: 해당하지 않으면 해당 없음으로 적어 주세요.
+  validations:
+    required: true
+- type: input
+  id: skill-path
+  attributes:
+    label: 스킬 경로
+    description: 관련 SKILL.md 또는 문서의 저장소 상대 경로를 적어 주세요.
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: 질문과 맥락
+    description: 목적, 확인한 문서·원문, 시도한 방법과 궁금한 점을 적어 주세요.
+  validations:
+    required: true
+- type: checkboxes
+  id: searched
+  attributes:
+    label: 기존 논의 확인
+    options:
+    - label: 기존 이슈와 토론을 검색했습니다.
+      required: true
