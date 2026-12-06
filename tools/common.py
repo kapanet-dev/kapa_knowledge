@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """경로, 비밀 제거, JSON 및 계약 색인 공용 함수."""
 import hashlib
 import io

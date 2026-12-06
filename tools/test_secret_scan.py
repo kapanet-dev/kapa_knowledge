@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Value-based credential checks use synthetic values and temporary Git repos."""
 import base64
 import json

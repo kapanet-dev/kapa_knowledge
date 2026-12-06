@@ -19,7 +19,7 @@
 - 변경은 작업 브랜치와 PR로 반영한다. main 직접 반영 금지. CHANGELOG의 Unreleased에 기록한다.
 - PR은 의존성 commit을 실제 SHA로 고정한다. WORKTREE는 개발 경고 상태다.
 - 공개 가능한 저장소이며 저장소 가시성을 보안 경계로 삼지 않는다. 인증정보는 GitHub Actions secrets 또는 셸 환경변수로만 전달한다. 개인정보·민감한 사건 정보와 제3자 자료의 공개 권리는 별도 검토한다.
-- 새 코드에 SPDX-License-Identifier: GPL-3.0-only를 단다. LF를 쓴다.
+- 새 코드에 SPDX-License-Identifier: AGPL-3.0-only를 단다. LF를 쓴다.
 - rules/·docs/ 아래의 모든 파일(확장자·대소문자 무관)과 루트의 README*·AGENTS*·CLAUDE*·SKILL* 파일(접두사 대소문자 무관)은 전체 바이트의 경로·SHA-256·크기를 tools/doc_command_snapshot.json과 비교한다. 내용·추가·삭제·이름 변경은 모두 명시적 재생성 전 실패하며 snapshot 변경을 같은 PR에서 검토한다. 읽기 전에 index mode와 공용 경로 검사로 링크·reparse·비정규 파일·저장소 이탈을 거부하고 불일치는 가려진 경로·해시·크기만 보고한다. 문서 영역·실행기 추론은 하지 않으며 rules/**/SKILL.md의 정규 사전 검사 쌍은 보조 sanity 검사로만 유지한다.
 - production 자식 프로세스는 캡처된 literal git의 plumbing ls-files·ls-tree·rev-parse·cat-file(-e·-t·-s·-p·--batch)만 허용한다. show·diff·log·status와 textconv·외부 diff·filter 옵션은 거부한다. 모든 운영 Git 호출은 git_read.run_git 하나를 거쳐 fsmonitor·untrackedCache를 명시적으로 끄며 LAW_OC·LAW_OC_FILE과 모든 GIT_* 변수를 제거한 환경 사본 및 출력 캡처로 실행한다. helper 밖의 직접 자식 실행은 거부한다. 이벤트 루프의 subprocess_exec·subprocess_shell을 포함한 다른 프로세스 API와 명령은 기본 거부하며 추적 symlink·gitlink도 갱신 전에 거부한다. fixture 쓰기 면제는 실제 unittest discovery 대상이면서 production import 경로에서 도달하지 않는 시험 모듈에만 적용하고 production의 test_ 이름 모듈 import는 거부한다.
 - 모든 문서·시험의 도구 실행은 `-I -B`를 함께 사용하여 import 전부터 바이트코드 캐시 쓰기를 막는다. 비격리 실행에서는 `PYTHONDONTWRITEBYTECODE=1`도 동등하지만 `-I`는 환경변수를 무시하므로 이 절차에서는 명시적 `-B`를 생략하지 않는다.

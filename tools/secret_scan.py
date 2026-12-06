@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Find the LAW_OC environment value in Git working files, without disclosing it."""
 import argparse
 import base64

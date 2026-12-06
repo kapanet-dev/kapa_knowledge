@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline formatting migration of source sections from verified saved payloads."""
 from pathlib import Path
 import sys

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """국가법령정보센터 조문 연결 목록. 검증 불가능한 빈 응답은 실패다."""
 import html
 from html.parser import HTMLParser

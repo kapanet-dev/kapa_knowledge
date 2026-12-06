@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """네트워크 없이 임시 fixture에서 실패·분리·검토·해시·페이지를 검증한다."""
 import json
 import os

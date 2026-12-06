@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline regressions for environment API scope and post-commit output failures."""
 import json
 import subprocess

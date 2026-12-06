@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Selection must include deleted paths and be conservative on uncertain bases."""
 import importlib.util
 import os

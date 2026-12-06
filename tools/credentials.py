@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Canonical credential selection shared by API use, masking and diagnostics."""
 import os
 from pathlib import Path

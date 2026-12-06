@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Refresh only pinned law-index and historical-version metadata, never law text."""
 import argparse
 import json

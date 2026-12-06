@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Pure historical membership and unpublished pilot evidence contracts."""
 import re
 from pathlib import PurePosixPath

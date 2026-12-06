@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Table-driven regressions for encoded payloads and tool safety policy aids."""
 import base64
 import json

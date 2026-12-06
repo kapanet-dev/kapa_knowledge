@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """All production tool writes must pass the shared repository path guard."""
 import ast
 from contextlib import redirect_stdout

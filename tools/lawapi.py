@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """DRF Open API JSON client. 비밀 및 서버 응답은 예외에 출력하지 않는다."""
 from pathlib import Path
 import time

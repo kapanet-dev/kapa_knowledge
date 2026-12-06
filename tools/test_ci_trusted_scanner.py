@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Execute the inline preparation against hostile PR files using a synthetic key."""
 import os
 from pathlib import Path

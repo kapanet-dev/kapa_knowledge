@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Empty-tree fallback must still reject whitespace in authored files."""
 from pathlib import Path
 import os

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Validate article-linked candidates against their machine collection run."""
 import re
 from common import readjson

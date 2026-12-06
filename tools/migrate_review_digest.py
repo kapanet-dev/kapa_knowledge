@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """One-time offline pilot baseline: bind legacy reviews to current verified payloads.
 
 This explicitly cannot establish which payload existed at historical review time.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Exercise the shared resolver with real Git histories."""
 from pathlib import Path
 import os

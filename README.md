@@ -64,4 +64,4 @@ GitHub Actions는 모든 PR·푸시·수동 실행에 secret-free `offline-check
 
 ## 변경과 권리
 
-[CHANGELOG](CHANGELOG.md), [릴리스 규칙](docs/RELEASING.md), [NOTICE](NOTICE.md), [LICENSE](LICENSE)를 따른다. 자체 작성물의 라이선스는 GPL-3.0-only이며 제3자 자료의 권리는 NOTICE를 따른다. 공개 배포 시 자료별 개인정보·배포 권리를 별도로 확인한다. 보안 신고는 [SECURITY](SECURITY.md)를 따른다.
+[CHANGELOG](CHANGELOG.md), [릴리스 규칙](docs/RELEASING.md), [NOTICE](NOTICE.md), [LICENSE](LICENSE)를 따른다. 자체 작성물의 라이선스는 AGPL-3.0-only이며 제3자 자료의 권리는 NOTICE를 따른다. 공개 배포 시 자료별 개인정보·배포 권리를 별도로 확인한다. 보안 신고는 [SECURITY](SECURITY.md)를 따른다.

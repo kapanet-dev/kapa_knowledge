@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # Stored source envelopes currently have no trailing-whitespace baseline.
 # Check every changed path, including sources/** (no blanket exemption).
 set -euo pipefail
