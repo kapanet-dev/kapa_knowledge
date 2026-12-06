@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline regressions for the third outstanding PR 1 review batch."""
 import copy
 import json

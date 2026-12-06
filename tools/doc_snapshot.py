@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Whole-file documentation inventory; no Markdown or command interpretation."""
 import hashlib
 import json

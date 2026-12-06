@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """계약·출처·검토·관계·규칙 분리 검증. 오류가 있으면 종료 코드 1."""
 import ipaddress
 import json

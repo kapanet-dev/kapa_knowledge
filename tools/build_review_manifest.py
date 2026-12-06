@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Build legacy review IDs and canonical content hashes from a pinned local commit."""
 import argparse
 import json

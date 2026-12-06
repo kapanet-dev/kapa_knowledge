@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Small Markdown context scanner shared by command and link validation.
 
 This is not a renderer: it separates code from prose, preserving newlines so

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Run stock unittest discovery and verify its stderr completion summary.
 
 Test code is trusted: this is an accidental early-exit check, not a sandbox.

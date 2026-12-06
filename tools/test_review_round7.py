@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline regressions for selected fallback keys, mapping keys and path scope."""
 from contextlib import contextmanager, redirect_stdout
 import io

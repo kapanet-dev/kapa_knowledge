@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Documentation-only edits must not bypass the snapshot by skipping unittest."""
 from contextlib import redirect_stdout
 import importlib.util

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """CI-only orchestration; repository maintenance tools never import this module."""
 import os
 from pathlib import Path

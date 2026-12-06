@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """조문 연결 세 탭의 후보와 성공/zero/failure 실행 기록 수집."""
 import json
 from pathlib import Path

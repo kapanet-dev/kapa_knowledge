@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """원문 보존 및 문서 생성. 기존 수동 영역과 검토 결과는 보존한다."""
 import json
 import os

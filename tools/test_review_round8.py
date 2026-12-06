@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Output containment and tracked-link security regressions, without network."""
 import os
 from pathlib import Path

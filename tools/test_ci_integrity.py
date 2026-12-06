@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Regression checks for ignored files, committed symlinks and stale blobs."""
 from pathlib import Path
 import subprocess

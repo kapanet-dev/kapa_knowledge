@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline tests for reviewed documentation, child policy and Git index modes."""
 import ast
 import hashlib
