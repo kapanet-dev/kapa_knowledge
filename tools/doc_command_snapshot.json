@@ -1,8 +1,8 @@
 [
   {
     "file": "AGENTS.md",
-    "sha256": "b12549fd800fc544c8cbba8427e9bb8990e9f679f6291e0c63f72b35c23396cd",
-    "size": 5748
+    "sha256": "6d424e114f40a9668507d047f06284c1539d6c20cb096f590233adf209780387",
+    "size": 5749
   },
   {
     "file": "CLAUDE.md",
@@ -11,8 +11,8 @@
   },
   {
     "file": "README.md",
-    "sha256": "c6b2414d968ad5316055e13afd8203af4c8d5a782091428734a1c1435d409dd7",
-    "size": 16641
+    "sha256": "05854486e867dc0f87389ad3a18baa2fb75f76474d2fc9ee8172cfa10a5f87f0",
+    "size": 16642
   },
   {
     "file": "docs/RELEASING.md",
