@@ -11,6 +11,8 @@
 - [knowledge-reading-rules](rules/knowledge-reading-rules/SKILL.md): 읽기·답변만 한다.
 - [knowledge-update-maintenance](rules/knowledge-update-maintenance/SKILL.md): 명시적 요청에만 갱신한다. 도구 명령은 이곳에만 있다.
 
+**에이전트로 읽기:** [운영체제별 복제·실행·사용 중지](rules/knowledge-update-maintenance/SKILL.md#로컬-읽기-환경-준비)를 따르세요. 명령은 저장소 규칙에 따라 한 곳에 모았습니다. 자료 갱신을 실행할 필요는 없습니다.
+
 ## 구조
 
 | 경로 | 내용 |
