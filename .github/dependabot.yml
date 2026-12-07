@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      actions:
+        patterns: ["*"]
+    # 통계용 재사용 워크플로는 검토한 중앙 SHA로만 수동 갱신한다.
+    ignore:
+      - dependency-name: "kapanet-dev/.github*"

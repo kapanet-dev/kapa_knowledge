@@ -40,6 +40,8 @@ jobs:
         run: python -I -B .github/ci/ci_changes.py
       - name: Validate repository and pinned law metadata
         run: python -I -B tools/validate.py
+      - name: Check changelog fragments
+        run: python -I -B tools/changelog_fragments.py --check
       - name: Check documentation snapshot without rewriting it
         run: python -I -B .github/ci/ci_docs.py
       - name: Run stock unittest discovery with layout and completion checks

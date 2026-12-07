@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Integration tests for the standalone changelog-fragment CLI."""
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+_HERE = Path(__file__).resolve().parent
+# Works whether this test sits in tests/ or next to the tool in tools/.
+TOOL = next(p for p in (_HERE / "changelog_fragments.py", _HERE.parent / "tools" / "changelog_fragments.py") if p.is_file())
+
+
+class ChangelogFragmentsTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.changes = self.root / "changes"
+        self.changes.mkdir()
+        self.changelog = self.root / "CHANGELOG.md"
+        self.tool = self.root / "tools" / TOOL.name
+        self.tool.parent.mkdir()
+        shutil.copyfile(TOOL, self.tool)
+
+    def run_tool(self, *args):
+        return subprocess.run(
+            [sys.executable, "-I", "-B", str(self.tool), *args],
+            cwd=self.root, capture_output=True, timeout=10,
+        )
+
+    def test_check_rejects_invalid_names_and_content(self):
+        errors = {
+            "-bad.md": b"- Invalid first character\n",
+            "Capital.md": b"- Invalid case\n",
+            "a" * 81 + ".md": b"- Name too long\n",
+            "bad.txt": b"- Wrong extension\n",
+            "empty.md": b"",
+            "blank-bullet.md": b"-  \n",
+            "blank-line.md": b"- First\n\n- Second\n",
+            "crlf.md": b"- Wrong line ending\r\n",
+            "indent.md": b"- First\n one space\n",
+            "orphan.md": b"  No preceding bullet\n- A bullet\n",
+            "prose.md": b"- First\nNot a continuation\n",
+            "utf8.md": b"- \xff\n",
+        }
+        for name, data in errors.items():
+            (self.changes / name).write_bytes(data)
+        (self.changes / "dir.md").mkdir()
+        result = self.run_tool("--check")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for name in [*errors, "dir.md"]:
+            self.assertIn(f"changes/{name}:".encode(), result.stderr)
+        self.assertIn(b"not valid UTF-8", result.stderr)
+        self.assertIn(b"use LF line endings", result.stderr)
+
+    def test_preview_orders_files_and_ignores_readme(self):
+        (self.changes / "README.md").write_bytes(b"# Ignored\r\n")
+        (self.changes / "z-last.md").write_bytes(b"- Last")
+        (self.changes / ("0" + "a" * 79 + ".md")).write_bytes(b"- First\n  Continued\n- Second\n")
+        check = self.run_tool("--check")
+        self.assertEqual(check.returncode, 0, check.stderr)
+        preview = self.run_tool("--preview")
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertEqual(preview.stdout, b"- First\n  Continued\n- Second\n- Last\n")
+        self.assertEqual(len(list(self.changes.iterdir())), 3)
+        self.assertFalse(self.changelog.exists())
+
+    def test_collect_appends_to_list_preserving_bytes_and_removes_only_fragments(self):
+        before = "# 변경 기록\r\n\r\n## [Unreleased]\r\n\r\n- 기존  \r\n  계속\r\n".encode()
+        after = b"\r\n[link]: /somewhere\r\n\r\n## [0.1.0]\n\n- Older release"
+        self.changelog.write_bytes(before + after)
+        (self.changes / "z-last.md").write_bytes(b"- Last\n")
+        (self.changes / "a-first.md").write_bytes(b"- First\n  Detail\n- Second\n")
+        readme = self.changes / "README.md"
+        readme.write_bytes(b"# Instructions\n")
+
+        collected = self.run_tool("--collect")
+        self.assertEqual(collected.returncode, 0, collected.stderr)
+        self.assertIn(b"Collected 2", collected.stdout)
+        expected = before + b"- First\r\n  Detail\r\n- Second\r\n- Last\r\n" + after
+        self.assertEqual(self.changelog.read_bytes(), expected)
+        self.assertEqual(list(self.changes.iterdir()), [readme])
+        self.assertEqual(readme.read_bytes(), b"# Instructions\n")
+
+        timestamp = self.changelog.stat().st_mtime_ns
+        repeated = self.run_tool("--collect")
+        self.assertEqual(repeated.returncode, 0, repeated.stderr)
+        self.assertEqual(self.changelog.read_bytes(), expected)
+        self.assertEqual(self.changelog.stat().st_mtime_ns, timestamp)
+
+    def test_collect_inserts_below_empty_unreleased_and_ignores_fenced_heading(self):
+        before = b"# Changelog\n\n## [Unreleased]\n\n"
+        after = b"## [0.1.0]\n\n```markdown\n## [Unreleased]\n```\n"
+        self.changelog.write_bytes(before + after)
+        (self.changes / "one.md").write_bytes(b"- New")
+        result = self.run_tool("--collect")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.changelog.read_bytes(), before + b"- New\n\n" + after)
+
+    def test_collect_separates_unterminated_existing_bullet(self):
+        original = b"## [Unreleased]\n\n- Existing"
+        self.changelog.write_bytes(original)
+        (self.changes / "one.md").write_bytes(b"- New\n")
+        result = self.run_tool("--collect")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.changelog.read_bytes(), original + b"\n- New\n")
+
+    def test_collect_rejects_missing_or_duplicate_heading_without_changes(self):
+        fragment = self.changes / "good.md"
+        fragment.write_bytes(b"- New\n")
+        for original in [b"## Unreleased\n", b"## [Unreleased]\n\n## [Unreleased]\n"]:
+            with self.subTest(original=original):
+                self.changelog.write_bytes(original)
+                result = self.run_tool("--collect")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(b"expected exactly one", result.stderr)
+                self.assertEqual(self.changelog.read_bytes(), original)
+                self.assertEqual(fragment.read_bytes(), b"- New\n")
+
+    def test_collect_rejects_invalid_fragments_without_changes(self):
+        original = b"## [Unreleased]\n"
+        self.changelog.write_bytes(original)
+        (self.changes / "bad.md").write_bytes(b"Not a bullet\n")
+        (self.changes / "good.md").write_bytes(b"- New\n")
+        result = self.run_tool("--collect")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(b"changes/bad.md:", result.stderr)
+        self.assertEqual(self.changelog.read_bytes(), original)
+        self.assertEqual(sorted(path.name for path in self.changes.iterdir()), ["bad.md", "good.md"])
+
+
+if __name__ == "__main__":
+    unittest.main()
