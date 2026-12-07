@@ -11,8 +11,8 @@
   },
   {
     "file": "README.md",
-    "sha256": "d7021052500815821c2011d55543d546c98ce615d296ece6c4513021ecee08bb",
-    "size": 17439
+    "sha256": "58f2a4df965815b2bc3cce834b36bdf1c71f8fa925d7458d5f9089943497e46b",
+    "size": 17722
   },
   {
     "file": "docs/RELEASING.md",
@@ -31,7 +31,7 @@
   },
   {
     "file": "rules/knowledge-update-maintenance/SKILL.md",
-    "sha256": "97fec05d52320fd955adf5a9a42dc7a4ff352c82d7c6b2625ddd4044fea7f6dd",
-    "size": 27432
+    "sha256": "785fb36e01193c74b115808c39d0712688a2ac7ac58033ae4ebf0f84109ddcbc",
+    "size": 31426
   }
 ]
