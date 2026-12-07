@@ -4,6 +4,8 @@ Keep a Changelog와 유의적 버전을 따른다. [버전 규칙](docs/RELEASIN
 
 ## [Unreleased]
 
+- Codex 리뷰 상태를 `codex-review` 커밋 상태로 기록하는 게이트 호출 워크플로를 추가한다(중앙 워크플로 SHA 고정, PR 이벤트와 기본 브랜치 30분 주기 실행).
+
 - PR의 유효한 병합 기준을 얕은 체크아웃에서 확인하고 같은 PR의 이전 실행만 취소한다. 전체 오프라인 회귀 시험과 신뢰된 실제 값 검사 범위는 유지한다.
 
 - GitHub 저장소 이전 kapanet → kapanet-dev(개인 계정, 2026-12-07): 배지·보안 신고·재사용 워크플로 주소와 CODEOWNERS 갱신. Hugging Face 경로(pacappkor)는 그대로.
