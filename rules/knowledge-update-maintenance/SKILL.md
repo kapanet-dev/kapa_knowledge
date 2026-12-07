@@ -167,3 +167,114 @@ python -I -B tools/vendor_skills.py
 ### 변경 기록 수집
 
 PR에서는 CI와 같은 `python -I -B tools/changelog_fragments.py --check`로 조각을 검사한다. 릴리스 담당자만 `python -I -B tools/changelog_fragments.py --collect`를 실행하고, `CHANGELOG.md`에 추가된 항목과 수집된 파일의 삭제를 함께 확인한다.
+
+## 로컬 읽기 환경 준비
+
+아래는 자료를 갱신하지 않는 독자용 절차입니다.
+
+### 도구 준비
+
+Windows PowerShell (설치했다면 새 터미널을 여세요):
+
+```powershell
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { winget install --exact --id Git.Git --source winget --accept-package-agreements --accept-source-agreements }
+```
+
+macOS (Homebrew가 없으면 [공식 설치 안내](https://brew.sh/)를 먼저 따르세요):
+
+```bash
+brew install git
+```
+
+Ubuntu·Debian (sudo가 물으면 로그인 암호 입력):
+
+```bash
+sudo apt-get update && sudo apt-get install -y git
+```
+
+### 전용 복제본 열기
+
+아래부터 같은 터미널을 사용하세요. 이미 복제했다면 기존 파일을 그대로 사용합니다. 다른 저장소이면 중단하세요.
+
+Windows PowerShell:
+
+```powershell
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapa_knowledge'
+$url = 'https://github.com/kapanet-dev/kapa_knowledge.git'
+if (-not (Test-Path -LiteralPath $repo)) { git clone --depth 1 $url $repo }
+if ((git -C $repo remote get-url origin) -ne $url) { throw 'Unexpected checkout' }
+Set-Location -LiteralPath $repo
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+repo="$HOME/KAPA-local/kapa_knowledge"
+url='https://github.com/kapanet-dev/kapa_knowledge.git'
+mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "$repo"; } && test "$(git -C "$repo" remote get-url origin)" = "$url" && cd "$repo"
+```
+
+### 로컬에서 읽기
+
+Windows PowerShell:
+
+```powershell
+Get-Content -Encoding utf8 00-knowledge-start/SKILL.md -TotalCount 12
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+head -n 12 00-knowledge-start/SKILL.md
+```
+
+입구 이름 `00-knowledge-start`이 보이면 준비된 것입니다. 자료 간 상대 링크가 있으므로 개별 파일만 복사하지 마세요. 이 방식은 계정 전체에 스킬을 등록하지 않습니다.
+
+이미 설치하고 로그인한 [Claude Code](https://code.claude.com/docs/en/quickstart) 또는 [Codex CLI](https://developers.openai.com/codex/cli/) 중 하나를 고릅니다. 같은 복제본에서 실행하세요. 첫 실행 시 이 저장소를 신뢰하는 경우에만 신뢰 확인을 선택하세요.
+
+Claude Code:
+
+Windows PowerShell:
+
+```powershell
+claude '00-knowledge-start/SKILL.md와 rules/knowledge-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+claude '00-knowledge-start/SKILL.md와 rules/knowledge-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+Codex:
+
+Windows PowerShell:
+
+```powershell
+codex '00-knowledge-start/SKILL.md와 rules/knowledge-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+codex '00-knowledge-start/SKILL.md와 rules/knowledge-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+### 사용 중지
+
+도구를 닫고 아래를 실행하면 이 안내 전용 복제본이 `.saved`로 이동합니다. 원고·생성물은 보존합니다. 백업 이름이 이미 있으면 덮어쓰지 않습니다. 완전히 제거하려면 보존할 변경이 없는지 확인한 뒤 파일 관리자에서 이 `.saved` 폴더만 휴지통으로 옮기세요. 공유 도구는 제거하지 않습니다.
+
+Windows PowerShell:
+
+```powershell
+Set-Location $env:USERPROFILE
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapa_knowledge'
+if ((Test-Path -LiteralPath $repo) -and -not (Test-Path -LiteralPath "$repo.saved")) { Move-Item -LiteralPath $repo -Destination "$repo.saved" }
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+cd "$HOME" && repo="$HOME/KAPA-local/kapa_knowledge"
+if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
+```
