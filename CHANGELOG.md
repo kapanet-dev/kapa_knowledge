@@ -4,6 +4,8 @@ Keep a Changelog와 유의적 버전을 따른다. [버전 규칙](docs/RELEASIN
 
 ## [Unreleased]
 
+- PR의 유효한 병합 기준을 얕은 체크아웃에서 확인하고 같은 PR의 이전 실행만 취소한다. 전체 오프라인 회귀 시험과 신뢰된 실제 값 검사 범위는 유지한다.
+
 - GitHub 저장소 이전 kapanet → kapanet-dev(개인 계정, 2026-12-07): 배지·보안 신고·재사용 워크플로 주소와 CODEOWNERS 갱신. Hugging Face 경로(pacappkor)는 그대로.
 
 - 라이선스 GPL-3.0-only → AGPL-3.0-only (2026-12-06)
