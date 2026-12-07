@@ -14,16 +14,25 @@ TOOL = Path(__file__).with_name("changelog_fragments.py").resolve()
 
 class ChangelogFragmentsTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory(dir=os.environ.get("KK_TEST_TMP"))))
+        self.env = {name: value for name, value in os.environ.items()
+                    if name.upper() not in {"LAW_OC", "LAW_OC_FILE"} and not name.upper().startswith("GIT_")}
+        self.git("init", "--quiet")
         self.changes = self.root / "changes"
         self.changes.mkdir()
         self.changelog = self.root / "CHANGELOG.md"
+
+    def git(self, *args, input=None):
+        return subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", *args], cwd=self.root,
+            env=self.env, input=input, capture_output=True, check=True, timeout=10,
+        ).stdout.strip()
 
     def run_tool(self, *args, **environment):
         return subprocess.run(
             [sys.executable, "-I", "-B", str(TOOL), *args],
             cwd=self.root, capture_output=True, timeout=10,
-            env={**os.environ, "KK_ROOT": str(self.root), **environment},
+            env={**self.env, "KK_ROOT": str(self.root), **environment},
         )
 
     def test_check_rejects_invalid_names_and_content(self):
@@ -53,13 +62,13 @@ class ChangelogFragmentsTest(unittest.TestCase):
 
     def test_preview_orders_files_and_ignores_readme(self):
         (self.changes / "README.md").write_bytes(b"# Ignored\r\n")
-        (self.changes / "z-last.md").write_bytes(b"- Last")
+        (self.changes / "z-last.md").write_bytes("- 마지막".encode("utf-8"))
         (self.changes / ("0" + "a" * 79 + ".md")).write_bytes(b"- First\n  Continued\n- Second\n")
         check = self.run_tool("--check")
         self.assertEqual(check.returncode, 0, check.stderr)
         preview = self.run_tool("--preview")
         self.assertEqual(preview.returncode, 0, preview.stderr)
-        self.assertEqual(preview.stdout, b"- First\n  Continued\n- Second\n- Last\n")
+        self.assertEqual(preview.stdout, "- First\n  Continued\n- Second\n- 마지막\n".encode("utf-8"))
         self.assertEqual(len(list(self.changes.iterdir())), 3)
         self.assertFalse(self.changelog.exists())
 
@@ -105,13 +114,49 @@ class ChangelogFragmentsTest(unittest.TestCase):
         self.assertEqual(self.changelog.read_bytes(), before + b"- New\n\n" + after)
 
     def test_collect_keeps_indented_heading_in_existing_bullet(self):
-        before = b"## [Unreleased]\n\n- Existing\n  ## Detail\n  Continued\n- Another\n"
-        after = b"\n## [0.1.0]\n\n- Released\n"
+        before = b"## [Unreleased]\n\n- Existing\n\n  ## [Unreleased]\n  Continued\n- Another\n"
+        # The same indent is top-level once the list ends at trailing prose.
+        after = b"\nTrailing prose.\n\n  ## [0.1.0]\n\n- Released\n"
         self.changelog.write_bytes(before + after)
         (self.changes / "one.md").write_bytes(b"- New\n")
         result = self.run_tool("--collect")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.changelog.read_bytes(), before + b"- New\n" + after)
+
+    def test_collect_preserves_list_fences_and_recognizes_later_headings(self):
+        fragment = self.changes / "one.md"
+        for item in (
+            b"- Example ```markdown\n  ## Not a release\n  ````\n",
+            b"- ```markdown\n  ## Not a release\n  ```\n",
+            b"10. Example ~~~~markdown\n    ~~~\n    ## Not a release\n    ~~~~\n",
+            b"- Example ```markdown\n  ## Not a release\n",
+            b"- Inline ```code``` still belongs to the list\n",
+        ):
+            with self.subTest(item=item):
+                before = b"## [Unreleased]\n\n" + item + b"- Existing\n"
+                after = b"\n## [0.1.0]\n\n- Released\n"
+                self.changelog.write_bytes(before + after)
+                fragment.write_bytes(b"- New\n")
+                result = self.run_tool("--collect")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(self.changelog.read_bytes(), before + b"- New\n" + after)
+
+    def test_collect_rejects_tracked_links_before_touching_changelog_or_fragments(self):
+        original = b"## [Unreleased]\n\n- Existing\n"
+        self.changelog.write_bytes(original)
+        fragment = self.changes / "one.md"
+        fragment.write_bytes(b"- New\n")
+        oid = self.git("hash-object", "-w", "--stdin", input=b"fixture-only").decode("ascii")
+        # Use index metadata so the test does not need symlink privileges or a submodule checkout.
+        for mode, kind in [("120000", "symlinks"), ("160000", "gitlinks")]:
+            with self.subTest(mode=mode):
+                self.git("update-index", "--add", "--cacheinfo", f"{mode},{oid},elsewhere")
+                result = self.run_tool("--collect")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(f"tracked {kind} are not allowed".encode(), result.stderr)
+                self.assertEqual(self.changelog.read_bytes(), original)
+                self.assertEqual(list(self.changes.iterdir()), [fragment])
+                self.assertEqual(fragment.read_bytes(), b"- New\n")
 
     def test_collect_separates_unterminated_existing_bullet(self):
         original = b"## [Unreleased]\n\n- Existing"

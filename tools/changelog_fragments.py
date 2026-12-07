@@ -11,13 +11,15 @@ import sys
 
 # This copy is adapted for kapa_knowledge's checked staging and CLI redaction helpers.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, run_cli, safe_write_bytes, staged_files
+from common import ROOT, check_tracked_links, run_cli, safe_write_bytes, staged_files
 
 
 FRAGMENT_NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}\.md")
 UNRELEASED = b"## [Unreleased]"
-LIST_ITEM = re.compile(rb"(?:[-*+]|[0-9]{1,9}[.)])[ \t]+\S")
+SECTION_HEADING = re.compile(rb" {0,3}##(?: |$)")
+LIST_ITEM = re.compile(rb" {0,3}(?:[-*+]|[0-9]{1,9}[.)]) {1,4}(?=\S)")
 FENCE = re.compile(rb" {0,3}(`{3,}|~{3,})(.*)")
+ITEM_FENCE = re.compile(rb"(?:^| +)(`{3,}|~{3,})(.*)")
 
 
 def is_link(info: os.stat_result) -> bool:
@@ -69,24 +71,49 @@ def read_fragments(directory: Path) -> tuple[list[tuple[Path, str]], list[str]]:
 
 
 def markdown_lines(lines: list[bytes]) -> Iterator[tuple[int, bytes]]:
-    """Yield physical lines outside fenced code blocks, without line endings."""
+    """Yield top-level lines outside fences, with tabs expanded for indentation."""
     fence = b""
+    fence_indent = 0
+    item_indent = 0
     for index, raw in enumerate(lines):
-        line = raw.rstrip(b"\r\n")
-        match = FENCE.fullmatch(line)
-        if fence:
+        line = raw.rstrip(b"\r\n").expandtabs(4)
+        if not line.strip():
+            continue  # Blank lines do not end a list item or fence.
+        indent = len(line) - len(line.lstrip(b" "))
+        if fence and indent >= fence_indent:
+            match = FENCE.fullmatch(line[fence_indent:])
             if match and match[1].startswith(fence) and not match[2].strip():
                 fence = b""
-        elif match:
-            fence = match[1]
+            continue
+        fence = b""  # A dedent can end a list-contained fence implicitly.
+
+        if item_indent and indent >= item_indent:
+            match = FENCE.fullmatch(line[item_indent:])
         else:
-            yield index, line
+            item_indent = 0
+            item = LIST_ITEM.match(line)
+            if item:
+                item_indent = item.end()
+                # Yield the item even when its first line opens a fence, so
+                # insertion stays after the item and its continuation lines.
+                yield index, line
+                match = ITEM_FENCE.search(line[item_indent:])
+            else:
+                match = FENCE.fullmatch(line)
+                if not match:
+                    yield index, line
+        # A backtick in a backtick fence's info string instead indicates inline
+        # code (e.g. '- Use ```code```'), not a fence that hides later lines.
+        if match and (match[1].startswith(b"~") or b"`" not in match[2]):
+            fence = match[1]
+            fence_indent = item_indent
 
 
 def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
     lines = changelog.splitlines(keepends=True)
     visible = list(markdown_lines(lines))
-    headings = [index for index, line in visible if line == UNRELEASED]
+    headings = [index for index, line in visible if line.lstrip(b" ") == UNRELEASED
+                and not line.startswith(b"    ")]
     if len(headings) != 1:
         raise ValueError("CHANGELOG.md: expected exactly one '## [Unreleased]' heading")
     if not bullets:
@@ -98,11 +125,11 @@ def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
     for index, line in visible:
         if index <= heading:
             continue
-        if line.startswith(b"## "):
+        if SECTION_HEADING.match(line):
             end = index
             break
-        if LIST_ITEM.match(line):
-            last_item = index
+        if item := LIST_ITEM.match(line):
+            last_item = (index, item.end())
 
     newline = b"\r\n" if lines[heading].endswith(b"\r\n") else b"\n"
     if last_item is None:
@@ -114,14 +141,15 @@ def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
         else:
             separator = newline
     else:
-        index = last_item + 1
+        item_index, item_indent = last_item
+        index = item_index + 1
         # Keep indented continuations (including paragraphs after a blank line)
         # with their bullet; do not move past trailing prose or reference links.
         for position in range(index, end):
-            line = lines[position]
+            line = lines[position].expandtabs(4)
             if not line.strip():
                 continue
-            if not line.startswith((b"  ", b"\t")):
+            if not line.startswith(b" " * item_indent):
                 break
             index = position + 1
         separator = b""
@@ -143,6 +171,8 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        if args.collect:
+            check_tracked_links(ROOT)
         fragments, errors = read_fragments(ROOT / "changes")
         if errors:
             print("\n".join(errors), file=sys.stderr)
