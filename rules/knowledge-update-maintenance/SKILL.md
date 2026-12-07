@@ -156,6 +156,14 @@ python -I -B tools/vendor_skills.py
 
 위 표준 unittest 명령은 저장소 루트에서 실행한다. CI 전용 .github/ci/ci_tests_supervise.py는 같은 명령에 -v만 추가하여 별도 프로세스로 실행하고, .github/ci/ci_layout_check.py의 패키지 구조 검사와 stderr 완료 요약 검사를 더한다. 감독기는 운영 tools의 subprocess 예외가 아니라 별도 CI 진입점이며 운영 코드에서 import하지 않는다.
 
+### Codespaces 오프라인 검사
+
+저장소 루트에서 `python -I -B tools/validate.py`로 자료와 링크를 검증하고, `python -I -B .github/ci/ci_docs.py`로 문서 스냅샷을 확인한다. 두 검사 모두 `LAW_OC` 없이 실행할 수 있다.
+
 ## 6. 기록과 반영
 
-CHANGELOG의 Unreleased에 조사 범위·자료 수·상태 변경·관계 변경·미확인을 적는다. coverage와 실행 기록을 연결한다. [릴리스 규칙](../../docs/RELEASING.md)에 따라 PR을 열고 검토 모델·증거·검증 결과를 포함한다. 사용자에게 성공/0건/실패와 미완료 사항을 구별해 보고한다.
+`changes/<slug>.md`의 목록 항목에 조사 범위·자료 수·상태 변경·관계 변경·미확인을 적는다. coverage와 실행 기록을 연결한다. [릴리스 규칙](../../docs/RELEASING.md)에 따라 PR을 열고 검토 모델·증거·검증 결과를 포함한다. 사용자에게 성공/0건/실패와 미완료 사항을 구별해 보고한다.
+
+### 변경 기록 수집
+
+PR에서는 CI와 같은 `python -I -B tools/changelog_fragments.py --check`로 조각을 검사한다. 릴리스 담당자만 `python -I -B tools/changelog_fragments.py --collect`를 실행하고, `CHANGELOG.md`에 추가된 항목과 수집된 파일의 삭제를 함께 확인한다.

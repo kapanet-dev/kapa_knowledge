@@ -36,8 +36,9 @@ def fixture():
             (root/folder).mkdir()
         # Synthetic navigation stubs satisfy the copied rules' relative links;
         # no source, case, interpretation, review, relation or run is inherited.
-        for name in ('README.md', 'docs/RELEASING.md', 'cases/README.md',
+        for name in ('README.md', 'docs/RELEASING.md', 'cases/README.md', 'changes/README.md',
                      'interpretations/README.md', 'issues/README.md', 'reviews/README.md'):
+            (root/name).parent.mkdir(exist_ok=True)
             (root/name).write_text('# Test scaffold\n', encoding='utf-8')
         index={'schema':1, 'laws':{'009471':{'name':'테스트법'}}, 'articles':{'law/009471@261727#a25':{}}, 'standards':{}}
         with patch.object(common, 'ROOT', root), patch.object(fetch_material, 'ROOT', root), patch.object(fetch_material, 'load_index', return_value=(index,root,'WORKTREE')), patch.object(validate,'load_index',return_value=(index,root,'WORKTREE')):

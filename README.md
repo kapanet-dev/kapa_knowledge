@@ -42,6 +42,12 @@
 
 로컬에서는 개발자가 셸 환경변수 LAW_OC를 설정하여 실행한다. CI는 GitHub secret LAW_OC를 전용 필수 검사 단계에만 전달한다. 실행 명령과 종료 코드는 [갱신 절차](rules/knowledge-update-maintenance/SKILL.md)에 둔다.
 
+## Codespaces
+
+GitHub의 **Code → Codespaces**에서 작업 공간을 만들면 CI처럼 Python 표준 라이브러리만 사용하므로 별도 패키지를 설치하지 않는다.
+터미널에서 [오프라인 검사](rules/knowledge-update-maintenance/SKILL.md#codespaces-오프라인-검사)의 두 명령으로 저장소와 문서 스냅샷을 확인한다.
+`LAW_OC` 등 외부 API 인증정보는 제공되지 않으며, 위 오프라인 검사에는 필요하지 않다.
+
 ## CI
 
 credential 검사를 받는 PR의 허용 base는 기본 브랜치 `main`뿐이다. secret-free 검사는 모든 PR에서 실행하지만 실제 값 검사 준비는 base ref == main == repository default branch를 확인하며, ref 확인 후에만 이벤트의 immutable base SHA를 읽고 blob을 추출한다. 임의 브랜치의 regular scanner는 신뢰하지 않는다. `main`이 신뢰된 리뷰로 관리된다는 운영 전제이며 branch protection이 실제 설정되어 있다고 가정하거나 보장하지 않는다. 기본 브랜치 변경은 허용 정책·workflow의 명시적 검토를 요구한다.

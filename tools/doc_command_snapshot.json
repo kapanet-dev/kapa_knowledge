@@ -1,8 +1,8 @@
 [
   {
     "file": "AGENTS.md",
-    "sha256": "6d424e114f40a9668507d047f06284c1539d6c20cb096f590233adf209780387",
-    "size": 5749
+    "sha256": "90131067ceec24f3be3d9c26e39960575f990b672d9166786c07a7ec1fb3dade",
+    "size": 5776
   },
   {
     "file": "CLAUDE.md",
@@ -11,13 +11,13 @@
   },
   {
     "file": "README.md",
-    "sha256": "917575348645055f54353cfcdcc28d18b1098c4017f1ae9828c66956da5c00bc",
-    "size": 16958
+    "sha256": "d7021052500815821c2011d55543d546c98ce615d296ece6c4513021ecee08bb",
+    "size": 17439
   },
   {
     "file": "docs/RELEASING.md",
-    "sha256": "f94a6e43aacaa639b9826aa38c5e0027b4dc6ec324fe9fcb785a6cccfe5cc9fc",
-    "size": 1364
+    "sha256": "152146347973ff38ec182b25b9b9a775db6418d7b9a898220c77f6fc76482d1e",
+    "size": 1692
   },
   {
     "file": "docs/SCHEMA.md",
@@ -31,7 +31,7 @@
   },
   {
     "file": "rules/knowledge-update-maintenance/SKILL.md",
-    "sha256": "0a5b171b5e359df081197ba0e6326f11b5fc3ee951c26aa19bf90002480f2b50",
-    "size": 26845
+    "sha256": "97fec05d52320fd955adf5a9a42dc7a4ff352c82d7c6b2625ddd4044fea7f6dd",
+    "size": 27432
   }
 ]

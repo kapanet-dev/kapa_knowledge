@@ -177,28 +177,45 @@ def check_tracked_links(root=ROOT):
 
 
 @contextmanager
-def staged_files(targets):
-    """Prepare repository-local outputs, then replace or roll back the unit."""
-    targets = tuple(targets)
+def staged_files(targets, *, remove=(), preserve_mode=False):
+    """Apply checked replacements and removals together, or roll back the unit."""
+    targets, remove = tuple(targets), tuple(remove)
+    if len(set((*targets, *remove))) != len(targets) + len(remove):
+        raise ValueError('Duplicate staging target.')
     for target in targets:
         check_output_path(target)
-    staged, backups, replaced = {}, {}, []
+    for target in remove:
+        check_output_path(target, require_exists=True)
+    staged, backups, replaced, modes = {}, {}, [], {}
     try:
-        for target in targets:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            check_output_path(target)
-            for table in (staged, backups):
+        for target in (*targets, *remove):
+            deleting = target in remove
+            if not deleting:
+                target.parent.mkdir(parents=True, exist_ok=True)
+            check_output_path(target, require_exists=deleting)
+            for table in ((backups,) if deleting else (staged, backups)):
                 fd, name = tempfile.mkstemp(prefix='.' + target.name + '-', dir=target.parent)
                 os.close(fd)
                 table[target] = Path(name)
             if target.exists():
+                if preserve_mode:
+                    modes[target] = stat.S_IMODE(target.stat().st_mode)
                 safe_write_bytes(backups[target], target.read_bytes())
             else:
                 backups[target].unlink()
         yield staged
         for target, temporary in staged.items():
             check_output_path(target)
+            check_output_path(temporary, require_exists=True)
+            if target in modes and os.name != 'nt':
+                # Windows chmod only sets read-only, and replacing a read-only
+                # destination already fails. Leave the scratch file removable.
+                temporary.chmod(modes[target])
             os.replace(temporary, target)
+            replaced.append(target)
+        for target in remove:
+            check_output_path(target, require_exists=True)
+            target.unlink()
             replaced.append(target)
     except Exception:
         for target in reversed(replaced):
@@ -206,7 +223,10 @@ def staged_files(targets):
                 check_output_path(target)
             except ValueError:
                 continue  # Never restore through a parent that became unsafe.
+            check_output_path(backups[target])
             if backups[target].exists():
+                if target in modes and os.name != 'nt':
+                    backups[target].chmod(modes[target])
                 os.replace(backups[target], target)
             else:
                 target.unlink()
