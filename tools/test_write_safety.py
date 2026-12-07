@@ -143,7 +143,7 @@ def direct_writes(source, filename, *, check_files=True):
          'tempfile.mkdtemp', 'tempfile.TemporaryDirectory', 'tempfile.NamedTemporaryFile',
          'tempfile.TemporaryFile', 'tempfile.SpooledTemporaryFile'}
     allowed = {'safe_write_bytes': {'write_bytes', 'mkdir'},
-               'staged_files': {'mkdir', 'unlink', 'os.replace', 'tempfile.mkstemp'}}
+               'staged_files': {'mkdir', 'unlink', 'chmod', 'os.replace', 'tempfile.mkstemp'}}
     findings = []
 
     class Visitor(ast.NodeVisitor):
@@ -352,6 +352,27 @@ class WriteSafetyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unsafe output path'):
                 fetch_material.rerender_saved(path)
         self.assertEqual(path.read_bytes(), before)
+
+    def test_staged_removals_preflight_and_rollback(self):
+        changelog, first, last = [self.root / name for name in ('log', 'first', 'last')]
+        for path in (changelog, first, last):
+            path.write_bytes(path.name.encode())
+        with self.assertRaisesRegex(ValueError, 'Unsafe output path'):
+            with common.staged_files([changelog], remove=[first, self.sentinel]):
+                self.fail('unsafe removal was not preflighted')
+
+        unlink = Path.unlink
+        def fail_last(path, *args, **kwargs):
+            if path == last:
+                raise PermissionError('fragment removal failed')
+            return unlink(path, *args, **kwargs)
+
+        with patch.object(Path, 'unlink', fail_last), self.assertRaises(PermissionError):
+            with common.staged_files([changelog], remove=[first, last], preserve_mode=True) as staged:
+                common.safe_write_bytes(staged[changelog], b'updated')
+        self.assertEqual({p.name: p.read_bytes() for p in self.root.iterdir()},
+                         {'log': b'log', 'first': b'first', 'last': b'last'})
+        self.assertEqual(self.sentinel.read_bytes(), b'sentinel')
 
     def test_production_tools_have_no_unchecked_direct_file_writes(self):
         self.assertEqual(production_write_findings(common.CODE_ROOT / 'tools'), [])

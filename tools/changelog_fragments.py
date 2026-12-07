@@ -8,12 +8,14 @@ from pathlib import Path
 import re
 import stat
 import sys
-from tempfile import mkstemp
+
+# This copy is adapted for kapa_knowledge's checked staging and CLI redaction helpers.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT, run_cli, safe_write_bytes, staged_files
 
 
 FRAGMENT_NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}\.md")
 UNRELEASED = b"## [Unreleased]"
-SECTION_HEADING = re.compile(rb" {0,3}#{1,2}(?:[ \t]|$)")
 LIST_ITEM = re.compile(rb"(?:[-*+]|[0-9]{1,9}[.)])[ \t]+\S")
 FENCE = re.compile(rb" {0,3}(`{3,}|~{3,})(.*)")
 
@@ -96,7 +98,7 @@ def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
     for index, line in visible:
         if index <= heading:
             continue
-        if SECTION_HEADING.match(line):
+        if line.startswith(b"## "):
             end = index
             break
         if LIST_ITEM.match(line):
@@ -132,19 +134,6 @@ def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
     return before + separator + bullets.replace(b"\n", newline) + trailing + after
 
 
-def replace_changelog(path: Path, data: bytes, mode: int) -> None:
-    # Do not truncate the original or remove fragments if writing fails.
-    fd, name = mkstemp(dir=path.parent, prefix=".changelog-")
-    temporary = Path(name)
-    try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(data)
-        temporary.chmod(stat.S_IMODE(mode))
-        temporary.replace(path)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_mutually_exclusive_group(required=True)
@@ -152,31 +141,29 @@ def main() -> int:
     command.add_argument("--preview", action="store_true", help="print the assembled bullets")
     command.add_argument("--collect", action="store_true", help="append bullets to Unreleased and remove fragments")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
 
     try:
-        fragments, errors = read_fragments(root / "changes")
+        fragments, errors = read_fragments(ROOT / "changes")
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
         if args.check:
             return 0
-        bullets = "".join(text.removesuffix("\n") + "\n" for _, text in fragments).encode("utf-8")
+        bullets = "".join(text.removesuffix("\n") + "\n" for _, text in fragments)
         if args.preview:
-            sys.stdout.buffer.write(bullets)
+            print(bullets, end="")
             return 0
 
-        path = root / "CHANGELOG.md"
+        path = ROOT / "CHANGELOG.md"
         info = path.lstat()
         if not stat.S_ISREG(info.st_mode) or is_link(info):
             raise ValueError("CHANGELOG.md: expected a regular file, not a link")
-        updated = insert_bullets(path.read_bytes(), bullets)
+        updated = insert_bullets(path.read_bytes(), bullets.encode("utf-8"))
         if not fragments:
             print("No changelog fragments to collect.")
             return 0
-        replace_changelog(path, updated, info.st_mode)
-        for fragment, _ in fragments:
-            fragment.unlink()
+        with staged_files([path], remove=[p for p, _ in fragments], preserve_mode=True) as staged:
+            safe_write_bytes(staged[path], updated)
         print(f"Collected {len(fragments)} changelog fragment(s) into Unreleased.")
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
@@ -185,4 +172,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.stdout.reconfigure(newline="\n")  # Keep --preview UTF-8/LF on Windows, too.
+    sys.exit(run_cli(main))

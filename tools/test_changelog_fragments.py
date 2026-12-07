@@ -1,17 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Integration tests for the standalone changelog-fragment CLI."""
+"""Integration tests for the repository's changelog-fragment CLI."""
 
+import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
 
-_HERE = Path(__file__).resolve().parent
-# Works whether this test sits in tests/ or next to the tool in tools/.
-TOOL = next(p for p in (_HERE / "changelog_fragments.py", _HERE.parent / "tools" / "changelog_fragments.py") if p.is_file())
+TOOL = Path(__file__).with_name("changelog_fragments.py").resolve()
 
 
 class ChangelogFragmentsTest(unittest.TestCase):
@@ -20,14 +18,12 @@ class ChangelogFragmentsTest(unittest.TestCase):
         self.changes = self.root / "changes"
         self.changes.mkdir()
         self.changelog = self.root / "CHANGELOG.md"
-        self.tool = self.root / "tools" / TOOL.name
-        self.tool.parent.mkdir()
-        shutil.copyfile(TOOL, self.tool)
 
-    def run_tool(self, *args):
+    def run_tool(self, *args, **environment):
         return subprocess.run(
-            [sys.executable, "-I", "-B", str(self.tool), *args],
+            [sys.executable, "-I", "-B", str(TOOL), *args],
             cwd=self.root, capture_output=True, timeout=10,
+            env={**os.environ, "KK_ROOT": str(self.root), **environment},
         )
 
     def test_check_rejects_invalid_names_and_content(self):
@@ -67,6 +63,15 @@ class ChangelogFragmentsTest(unittest.TestCase):
         self.assertEqual(len(list(self.changes.iterdir())), 3)
         self.assertFalse(self.changelog.exists())
 
+    def test_cli_redacts_preview_content_and_check_filenames(self):
+        synthetic = "fragment-fixture-value"
+        (self.changes / "one.md").write_text(f"- {synthetic}", encoding="utf-8")
+        preview = self.run_tool("--preview", LAW_OC=synthetic)
+        self.assertEqual((preview.returncode, preview.stdout, preview.stderr), (0, b"[redacted]", b""))
+        (self.changes / f"{synthetic}.md").write_bytes(b"invalid")
+        check = self.run_tool("--check", LAW_OC=synthetic)
+        self.assertEqual((check.returncode, check.stdout, check.stderr), (1, b"", b"[redacted]"))
+
     def test_collect_appends_to_list_preserving_bytes_and_removes_only_fragments(self):
         before = "# 변경 기록\r\n\r\n## [Unreleased]\r\n\r\n- 기존  \r\n  계속\r\n".encode()
         after = b"\r\n[link]: /somewhere\r\n\r\n## [0.1.0]\n\n- Older release"
@@ -98,6 +103,15 @@ class ChangelogFragmentsTest(unittest.TestCase):
         result = self.run_tool("--collect")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.changelog.read_bytes(), before + b"- New\n\n" + after)
+
+    def test_collect_keeps_indented_heading_in_existing_bullet(self):
+        before = b"## [Unreleased]\n\n- Existing\n  ## Detail\n  Continued\n- Another\n"
+        after = b"\n## [0.1.0]\n\n- Released\n"
+        self.changelog.write_bytes(before + after)
+        (self.changes / "one.md").write_bytes(b"- New\n")
+        result = self.run_tool("--collect")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.changelog.read_bytes(), before + b"- New\n" + after)
 
     def test_collect_separates_unterminated_existing_bullet(self):
         original = b"## [Unreleased]\n\n- Existing"
