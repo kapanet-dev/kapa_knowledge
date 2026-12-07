@@ -10,21 +10,49 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Only PRs share a group; GitHub can also replace pending runs in a group.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || format('{0}-{1}-{2}', github.ref, github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      whitespace_base: ${{ steps.select.outcome == 'success' && steps.select.outputs.whitespace_base || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+          sparse-checkout: /.github/ci/ci_changes.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Select checks for the PR merge tree
+        id: select
+        if: steps.checkout.outcome == 'success'
+        continue-on-error: true
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+          CI_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python -I -B .github/ci/ci_changes.py --pr-impact
+
   offline-checks:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ needs.changes.result == 'success' && needs.changes.outputs.whitespace_base != '' && '2' || '0' }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Run environment-only credential scan without requiring a secret
@@ -33,6 +61,7 @@ jobs:
         run: python -I -B tools/validate.py --check-links
       - name: Select checks from changed paths
         id: changes
+        if: needs.changes.result != 'success' || needs.changes.outputs.whitespace_base == ''
         env:
           CI_EVENT: ${{ github.event_name }}
           CI_BASE: ${{ github.event.pull_request.base.sha }}
@@ -50,33 +79,45 @@ jobs:
         run: python -I -B .github/ci/ci_integrity.py
       - name: Check diff whitespace
         env:
-          BASE_SHA: ${{ steps.changes.outputs.whitespace_base }}
+          BASE_SHA: ${{ steps.changes.outputs.whitespace_base || needs.changes.outputs.whitespace_base }}
         run: bash .github/ci/ci_whitespace.sh "$BASE_SHA"
 
   credential-scan:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.base_ref == 'main' &&
-       github.event.pull_request.user.login != 'dependabot[bot]' &&
-       github.actor != 'dependabot[bot]')
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: "1"
+      RUN_TRUSTED_SCAN: >-
+        ${{
+          github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'pull_request' &&
+           github.event.pull_request.head.repo.full_name == github.repository &&
+           github.base_ref == 'main' &&
+           github.event.pull_request.user.login != 'dependabot[bot]' &&
+           github.actor != 'dependabot[bot]')
+        }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Report ineligible trusted scan
+        if: env.RUN_TRUSTED_SCAN != 'true'
+        shell: bash
+        run: |
+          echo 'Trusted scan is not eligible for this event; secret-free checks are separate.'
+      - if: env.RUN_TRUSTED_SCAN == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          # PR/manual scans may need a trusted base object outside the fetched tip.
+          fetch-depth: ${{ github.event_name == 'push' && '1' || '0' }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - if: env.RUN_TRUSTED_SCAN == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       # Inline stdlib only: do not execute/import any proposed repository code.
       - name: Prepare trusted credential scanner
         id: scanner
+        if: env.RUN_TRUSTED_SCAN == 'true'
         env:
           CI_EVENT: ${{ github.event_name }}
           CI_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -138,9 +179,10 @@ jobs:
           PY
       # First repository-code execution is the extracted trusted scanner.
       # Workflow edits themselves still require trusted authors/review; see README.
-      # Missing secrets fail closed on eligible events; forks, non-main PRs,
-      # and PRs authored or run by Dependabot skip this job.
+      # Missing secrets fail closed on eligible events; all other events
+      # report success without preparing a scanner or accessing the secret.
       - name: Scan actual LAW_OC value
+        if: env.RUN_TRUSTED_SCAN == 'true' && steps.scanner.outcome == 'success'
         env:
           TRUSTED_SCANNER: ${{ steps.scanner.outputs.directory }}
           LAW_OC: ${{ secrets.LAW_OC }}

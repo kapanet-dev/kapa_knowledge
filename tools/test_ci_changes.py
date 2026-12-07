@@ -74,5 +74,17 @@ class ChangeSelectionTests(unittest.TestCase):
             self.assertIn('tests=true', output.read_text())
 
 
+    def test_pr_preflight_unusable_diff_falls_back_to_required_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / 'output'
+            with patch.dict(os.environ, {'GITHUB_OUTPUT': str(output),
+                                         'GITHUB_STEP_SUMMARY': str(root / 'summary')}), \
+                    patch.object(ci_changes, 'pr_diff', return_value=None):
+                ci_changes.pr_impact()
+            self.assertEqual(dict(line.split('=', 1) for line in output.read_text().splitlines()),
+                             dict(whitespace_base='', validate='true', tests='true'))
+
+
 if __name__ == '__main__':
     unittest.main()
