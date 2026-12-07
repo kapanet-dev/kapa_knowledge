@@ -1,7 +1,7 @@
 # kapa_knowledge
 
-[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapa_knowledge/traffic/.traffic/badge-views.json)](https://github.com/kapanet/kapa_knowledge)
-[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapa_knowledge/traffic/.traffic/badge-clones.json)](https://github.com/kapanet/kapa_knowledge)
+[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_knowledge)
+[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_knowledge)
 
 감정평가 법률 지식 지도. 공개 가능한 저장소로 운영하며 판례·법령해석·유권해석과 실무 쟁점을 kapa_skills의 조문·실무기준·업무 스킬에 연결한다. 법령은 복제하지 않는다.
 

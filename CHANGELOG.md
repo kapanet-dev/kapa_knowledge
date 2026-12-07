@@ -4,6 +4,8 @@ Keep a Changelog와 유의적 버전을 따른다. [버전 규칙](docs/RELEASIN
 
 ## [Unreleased]
 
+- GitHub 저장소 이전 kapanet → kapanet-dev(개인 계정, 2026-12-07): 배지·보안 신고·재사용 워크플로 주소와 CODEOWNERS 갱신. Hugging Face 경로(pacappkor)는 그대로.
+
 - 라이선스 GPL-3.0-only → AGPL-3.0-only (2026-12-06)
 - GitHub 조직 이전 pacappkor → kapanet (2026-12-06): 의존 저장소(`deps.lock`)와 재사용 워크플로·배지·보안 신고 주소를 `https://github.com/kapanet/…`으로 옮김. 고정 커밋과 해시는 변경 없음. Hugging Face 경로는 그대로.
 
