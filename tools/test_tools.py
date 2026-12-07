@@ -36,7 +36,7 @@ def fixture():
             (root/folder).mkdir()
         # Synthetic navigation stubs satisfy the copied rules' relative links;
         # no source, case, interpretation, review, relation or run is inherited.
-        for name in ('README.md', 'docs/RELEASING.md', 'cases/README.md', 'changes/README.md',
+        for name in ('README.md', 'docs/RELEASING.md', 'docs/START.md', 'cases/README.md', 'changes/README.md',
                      'interpretations/README.md', 'issues/README.md', 'reviews/README.md'):
             (root/name).parent.mkdir(exist_ok=True)
             (root/name).write_text('# Test scaffold\n', encoding='utf-8')
