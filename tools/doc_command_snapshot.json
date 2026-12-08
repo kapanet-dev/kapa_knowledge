@@ -11,8 +11,8 @@
   },
   {
     "file": "README.md",
-    "sha256": "58f2a4df965815b2bc3cce834b36bdf1c71f8fa925d7458d5f9089943497e46b",
-    "size": 17722
+    "sha256": "f9efe1756d22e9033a36bbc17e21027e3a69e4ace24e8a5ededb1162cc53128e",
+    "size": 17871
   },
   {
     "file": "docs/RELEASING.md",
@@ -21,8 +21,13 @@
   },
   {
     "file": "docs/SCHEMA.md",
-    "sha256": "017f8871afceb516d172d697cb348fae09f5f8d1a3734716b38ccee49a2ce280",
-    "size": 42226
+    "sha256": "8485b3317f78e064a96ffabc35d5bba3c7801415db47c4d462196b2ca85051e6",
+    "size": 42469
+  },
+  {
+    "file": "docs/START.md",
+    "sha256": "46e9aa6a620e5013664df1cac39ea595947e1c228999f430745f3f12e3516423",
+    "size": 1825
   },
   {
     "file": "rules/knowledge-reading-rules/SKILL.md",

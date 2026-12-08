@@ -7,6 +7,8 @@
 
 ## 시작
 
+[공개 판례 한 건 읽기](docs/START.md): 미지급용지 쟁점에서 대법원 판결 원문과 검토 상태까지 따라간다. 열람에는 수집 명령이나 API 키가 필요 없다.
+
 - [00-knowledge-start](00-knowledge-start/SKILL.md): 쟁점 또는 업무에서 자료를 찾는다.
 - [knowledge-reading-rules](rules/knowledge-reading-rules/SKILL.md): 읽기·답변만 한다.
 - [knowledge-update-maintenance](rules/knowledge-update-maintenance/SKILL.md): 명시적 요청에만 갱신한다. 도구 명령은 이곳에만 있다.
@@ -28,7 +30,7 @@
 | [docs/SCHEMA.md](docs/SCHEMA.md) | ID·필드·상태·관계 계약 |
 | tools/ | 수집·문서 생성·검증 도구 |
 
-진행 상태는 자동으로 올릴 수 있지만 참조 상태는 검토 근거가 필요하다. 요약은 원문을 대신하지 않는다. 검토자는 에이전트이며 모델과 증거를 기록한다. 초깃값에는 실제 수집 자료가 없다.
+진행 상태는 자동으로 올릴 수 있지만 참조 상태는 검토 근거가 필요하다. 요약은 원문을 대신하지 않는다. 검토자는 에이전트이며 모델과 증거를 기록한다.
 
 `deps.lock`의 kapa_skills commit과 형제 체크아웃의 `docs/law-index.json`으로 참조를 검증한다. 개발 중 WORKTREE는 경고이며 PR에서는 실제 SHA를 고정한다. 형제 체크아웃이 없으면 `vendor/kapa_skills/`의 고정 색인·과거 판본 메타데이터를 사용한다. 법령 본문은 복제하지 않는다. vendor commit과 각 원본 바이트의 SHA-256을 deps.lock에 함께 기록하며, commit 불일치·파일 누락·해시 불일치에는 실패한다. 존재하는 형제 저장소의 잠금 객체를 읽지 못한 경우에는 vendor로 숨기지 않고 실패한다.
 
