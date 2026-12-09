@@ -1,7 +1,7 @@
 {
  "lsId": "001747",
  "name": "자동차관리법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "283767",
@@ -28,7 +28,7 @@
    "ancNo": "21182",
    "name": "자동차관리법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "290737",
@@ -37,7 +37,7 @@
    "ancNo": "21857",
    "name": "자동차관리법",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "286989",

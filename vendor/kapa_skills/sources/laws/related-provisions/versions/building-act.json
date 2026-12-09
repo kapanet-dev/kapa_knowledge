@@ -1,7 +1,7 @@
 {
  "lsId": "001823",
  "name": "건축법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "288701",
@@ -46,7 +46,7 @@
    "ancNo": "21880",
    "name": "건축법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "273437",
@@ -55,7 +55,7 @@
    "ancNo": "21035",
    "name": "건축법",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "276925",
