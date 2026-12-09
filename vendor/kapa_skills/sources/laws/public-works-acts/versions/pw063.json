@@ -1,7 +1,7 @@
 {
  "lsId": "000958",
  "name": "소하천정비법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "286463",
@@ -10,7 +10,7 @@
    "ancNo": "21733",
    "name": "소하천정비법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "276319",
@@ -19,7 +19,7 @@
    "ancNo": "21065",
    "name": "소하천정비법",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "260245",

@@ -1,8 +1,17 @@
 {
  "lsId": "006511",
  "name": "광업법 시행규칙",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
+  {
+   "lsiSeq": "292381",
+   "efYd": "20261201",
+   "ancYd": "20261201",
+   "ancNo": "00030",
+   "name": "광업법 시행규칙",
+   "kind": "타법개정",
+   "status": "current"
+  },
   {
    "lsiSeq": "278699",
    "efYd": "20251001",
@@ -10,7 +19,7 @@
    "ancNo": "00001",
    "name": "광업법 시행규칙",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "241655",

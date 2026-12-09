@@ -1,7 +1,7 @@
 {
  "lsId": "009878",
  "name": "연구개발특구의 육성에 관한 특별법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "289369",
@@ -28,7 +28,7 @@
    "ancNo": "21681",
    "name": "연구개발특구의 육성에 관한 특별법",
    "kind": "타법개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "283353",
@@ -37,7 +37,7 @@
    "ancNo": "21348",
    "name": "연구개발특구의 육성에 관한 특별법",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "286581",
