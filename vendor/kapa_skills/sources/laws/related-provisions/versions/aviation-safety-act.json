@@ -1,7 +1,7 @@
 {
  "lsId": "012524",
  "name": "항공안전법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "285967",
@@ -37,7 +37,7 @@
    "ancNo": "21636",
    "name": "항공안전법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "286927",
@@ -46,7 +46,7 @@
    "ancNo": "21822",
    "name": "항공안전법",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "281945",

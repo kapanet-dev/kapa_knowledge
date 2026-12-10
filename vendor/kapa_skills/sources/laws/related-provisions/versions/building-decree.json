@@ -1,7 +1,7 @@
 {
  "lsId": "002118",
  "name": "건축법 시행령",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "290833",
@@ -13,13 +13,22 @@
    "status": "scheduled"
   },
   {
+   "lsiSeq": "291715",
+   "efYd": "20261112",
+   "ancYd": "20261110",
+   "ancNo": "36817",
+   "name": "건축법 시행령",
+   "kind": "일부개정",
+   "status": "current"
+  },
+  {
    "lsiSeq": "290833",
    "efYd": "20261006",
    "ancYd": "20261006",
    "ancNo": "36746",
    "name": "건축법 시행령",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "288849",

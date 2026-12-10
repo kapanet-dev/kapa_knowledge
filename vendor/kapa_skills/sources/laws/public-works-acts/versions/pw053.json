@@ -1,7 +1,7 @@
 {
  "lsId": "000091",
  "name": "물류시설의 개발 및 운영에 관한 법률",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "284077",
@@ -10,7 +10,7 @@
    "ancNo": "21447",
    "name": "물류시설의 개발 및 운영에 관한 법률",
    "kind": "타법개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "280101",
@@ -19,7 +19,7 @@
    "ancNo": "21175",
    "name": "물류시설의 개발 및 운영에 관한 법률",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "past"
   },
   {
    "lsiSeq": "276991",
@@ -28,7 +28,7 @@
    "ancNo": "21065",
    "name": "물류시설의 개발 및 운영에 관한 법률",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "268843",

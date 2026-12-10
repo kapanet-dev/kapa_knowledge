@@ -1,7 +1,7 @@
 {
  "lsId": "000934",
  "name": "국방ㆍ군사시설 사업에 관한 법률",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "286091",
@@ -10,7 +10,7 @@
    "ancNo": "21667",
    "name": "국방ㆍ군사시설 사업에 관한 법률",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "269947",
@@ -19,7 +19,7 @@
    "ancNo": "20797",
    "name": "국방ㆍ군사시설 사업에 관한 법률",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "258695",

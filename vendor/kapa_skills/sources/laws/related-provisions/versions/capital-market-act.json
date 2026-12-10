@@ -1,7 +1,7 @@
 {
  "lsId": "010513",
  "name": "자본시장과 금융투자업에 관한 법률",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "283193",
@@ -28,7 +28,7 @@
    "ancNo": "21647",
    "name": "자본시장과 금융투자업에 관한 법률",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "288615",
@@ -37,7 +37,7 @@
    "ancNo": "21857",
    "name": "자본시장과 금융투자업에 관한 법률",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "285183",

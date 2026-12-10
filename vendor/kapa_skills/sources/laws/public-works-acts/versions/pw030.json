@@ -1,7 +1,7 @@
 {
  "lsId": "001744",
  "name": "관광진흥법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "279659",
@@ -37,7 +37,7 @@
    "ancNo": "21741",
    "name": "관광진흥법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "285653",
@@ -46,7 +46,7 @@
    "ancNo": "21584",
    "name": "관광진흥법",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "279659",

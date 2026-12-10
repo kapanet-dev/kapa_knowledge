@@ -1,7 +1,7 @@
 {
  "lsId": "001733",
  "name": "전기통신사업법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-07",
  "versions": [
   {
    "lsiSeq": "286079",
@@ -10,7 +10,7 @@
    "ancNo": "21652",
    "name": "전기통신사업법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "285185",
@@ -19,7 +19,7 @@
    "ancNo": "21503",
    "name": "전기통신사업법",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "285145",
