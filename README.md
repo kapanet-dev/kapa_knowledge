@@ -9,6 +9,10 @@
 
 감정평가 법률 지식 지도. 공개 가능한 저장소로 운영하며 판례·법령해석·유권해석과 실무 쟁점을 kapa_skills의 조문·실무기준·업무 스킬에 연결한다. 법령은 복제하지 않는다.
 
+[kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+
+이 저장소는 **판례·해석과 쟁점 지도, 그 검토 이력**을 담당한다. 법령·실무기준 원문과 판본은 [kapa_skills](https://github.com/kapanet-dev/kapa_skills), 시험 기출은 [kapa_exam](https://github.com/kapanet-dev/kapa_exam), AI 클라이언트 연결·설치는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 각각 한 곳만 관리한다.
+
 ## 시작
 
 [공개 판례 한 건 읽기](docs/START.md): 미지급용지 쟁점에서 대법원 판결 원문과 검토 상태까지 따라간다. 열람에는 수집 명령이나 API 키가 필요 없다.
@@ -73,6 +77,8 @@ GitHub Actions는 모든 PR·푸시·수동 실행에 secret-free `offline-check
 - 마지막으로 무시 파일을 포함한 작업 트리 불변성과 diff 공백을 검사한다. 공백 기준은 변경 선택과 공유하며 기준이 없으면 빈 트리, 수동 실행은 부모가 있으면 HEAD^, rewind는 새 commit이 없어 공백만 건너뛴다. 현재 sources에는 보존할 공백 오류가 없어 sources/**도 제외하지 않는다.
 
 모든 Python 실행은 격리·바이트코드 쓰기 금지를 함께 사용하고 작업 환경에도 PYTHONDONTWRITEBYTECODE를 설정한다. `.github/ci/`는 Git 비교·Actions 출력 파일·시험 자식 실행을 담당하는 CI 전용 감독 영역이다. tools의 운영 import 경로에서 사용하지 않으며 운영 도구의 공용 안전 쓰기·git_read plumbing 제한을 완화하지 않는다. 이 경계와 신뢰된 workflow·시험 코드는 PR에서 함께 검토한다. 의존성 갱신은 [갱신 절차](rules/knowledge-update-maintenance/SKILL.md)의 명시적 vendor 갱신을 따른다.
+
+별도 Codex review gate workflow는 중앙 재사용 workflow(`kapanet-dev/.github`, 고정 SHA)를 호출하여 PR의 Codex 리뷰 결과를 `codex-review` 커밋 상태로 기록한다. 이 workflow는 statuses: write·pull-requests: read만 사용하며 PR 코드를 checkout하지 않는다. main 보호 규칙은 `offline-checks`·`credential-scan`·`codex-review` 상태와 리뷰 스레드 해결을 요구하고, PR은 자동 병합(squash)을 켜 두고 조건이 충족되면 병합한다.
 
 별도 Daily traffic workflow는 조직 템플릿을 사용하여 매일 03:17 UTC 또는 수동 실행으로 방문·clone 통계를 traffic 브랜치에 기록한다. 이 workflow만 contents: write와 GitHub Actions secret TRAFFIC_TOKEN을 사용한다. 관리자가 token과 재사용 workflow 접근을 설정해야 하며 CI에는 통계 쓰기 권한을 주지 않는다.
 

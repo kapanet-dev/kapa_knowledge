@@ -1,0 +1,2 @@
+- README에 허브 링크와 저장소 역할(판례·해석·쟁점 지도)·형제 저장소(kapa_skills·kapa_exam·kapa_mcp) 안내를 추가했다.
+- README CI 절과 AGENTS에 Codex 리뷰 게이트(`codex-review` 필수 상태)·자동 병합 절차와 게이트의 30분 주기 예약 실행을 기록했다.
