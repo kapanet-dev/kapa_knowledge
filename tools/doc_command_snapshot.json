@@ -15,6 +15,11 @@
     "size": 19370
   },
   {
+    "file": "docs/CLAIM-AMENDMENT.md",
+    "sha256": "f1eddebe087b27ed9b9fc82807c89c4871fd5957c76e829ad52e3978d2c396c1",
+    "size": 1684
+  },
+  {
     "file": "docs/RELEASING.md",
     "sha256": "152146347973ff38ec182b25b9b9a775db6418d7b9a898220c77f6fc76482d1e",
     "size": 1692
