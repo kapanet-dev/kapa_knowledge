@@ -474,6 +474,7 @@ class RoundTenRegressions(unittest.TestCase):
                 "rerender_source.py",
                 "validate.py",
                 "vendor_skills.py",
+                "build_navigation.py",
                 "build_material_catalog.py",
                 "changelog_fragments.py",
             },

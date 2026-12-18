@@ -281,11 +281,10 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ## 분류 목차 재생성
 
-고정판 또는 쟁점·관계 변경 후 아래 순서로 목차를 생성하고 문서와 스냅샷 차이를 함께 검토한다.
+고정판 또는 쟁점·관계 변경 후 위의 문서 스냅샷 갱신과 같은 링크·자격증명 사전 검사를 거쳐 다음 명령으로 목차를 만든다. 이어서 문서 스냅샷을 갱신하고 전체 validate와 unittest 절차로 ID 누락·중복 및 미연결 참조를 확인한다.
 
 ```sh
+python -I -B tools/validate.py --check-links || exit 1
+python -I -B tools/secret_scan.py --require --worktree || exit 1
 python -I -B tools/build_navigation.py
-python -I -B tools/update_doc_snapshot.py
-python -I -B tools/validate.py
-python -I -B -m unittest discover -s tools
 ```
