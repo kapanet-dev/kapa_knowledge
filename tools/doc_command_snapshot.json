@@ -11,13 +11,18 @@
   },
   {
     "file": "README.md",
-    "sha256": "c39acf0f25769df3e719af5d18c6c482e9187e7b2a033244e0e2108fc1485690",
-    "size": 19298
+    "sha256": "3aff23dac1587cb0839ad7afab8aa4edb4d9910f8b1b8087aa895657703e4401",
+    "size": 20166
   },
   {
     "file": "docs/CLAIM-AMENDMENT.md",
     "sha256": "f1eddebe087b27ed9b9fc82807c89c4871fd5957c76e829ad52e3978d2c396c1",
     "size": 1684
+  },
+  {
+    "file": "docs/NAVIGATION.md",
+    "sha256": "0a42815107c6a73cc38090a2019cb82d6772fa957e4ff2cb5c241ff40fea84b4",
+    "size": 474958
   },
   {
     "file": "docs/RELEASING.md",
@@ -41,7 +46,7 @@
   },
   {
     "file": "rules/knowledge-update-maintenance/SKILL.md",
-    "sha256": "785fb36e01193c74b115808c39d0712688a2ac7ac58033ae4ebf0f84109ddcbc",
-    "size": 31426
+    "sha256": "1c634fd9c70f54f7096f8b6c178ca9d081017d2582ddd71fef122c177bb0db6b",
+    "size": 31755
   }
 ]

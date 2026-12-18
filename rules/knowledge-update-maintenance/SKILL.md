@@ -278,3 +278,14 @@ macOS·Linux (bash/zsh):
 cd "$HOME" && repo="$HOME/KAPA-local/kapa_knowledge"
 if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 ```
+
+## 분류 목차 재생성
+
+고정판 또는 쟁점·관계 변경 후 아래 순서로 목차를 생성하고 문서와 스냅샷 차이를 함께 검토한다.
+
+```sh
+python -I -B tools/build_navigation.py
+python -I -B tools/update_doc_snapshot.py
+python -I -B tools/validate.py
+python -I -B -m unittest discover -s tools
+```
