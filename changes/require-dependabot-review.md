@@ -1,0 +1,1 @@
+- Updated the shared Codex gate to 9ebe2b5 to require review for Dependabot PRs and granted contents and issues read access.
