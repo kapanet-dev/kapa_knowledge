@@ -125,3 +125,8 @@ def snapshot_difference(actual, expected):
                 path = ascii(redact_diagnostic(record['file']))
                 differences.append(f"{path} sha256={record['sha256']} size={record['size']}")
     return redact_diagnostic('\n'.join(differences))
+
+
+def repository_snapshot_difference(root):
+    """Compare fresh inventories and return only the redacted diagnostic."""
+    return snapshot_difference(document_snapshot(root), load_snapshot(root))

@@ -20,8 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import credentials
 import secret_scan
-from doc_snapshot import (checked_documents, document_snapshot, load_snapshot,
-                          read_snapshot_input, snapshot_difference)
+from doc_snapshot import (checked_documents, read_snapshot_input,
+                          repository_snapshot_difference)
 
 KEY = 'CliDiagnostic' + 'Synthetic9/+?Value'
 
@@ -334,10 +334,7 @@ class RoundTenRegressions(unittest.TestCase):
 
     def test_4509085821_each_write_workflow_checks_credentials_after_links(self):
         root = common.CODE_ROOT
-        actual = document_snapshot(root)
-        snapshot = load_snapshot(root)
-        # Never give unittest raw records: its automatic diff exposes bodies.
-        difference = snapshot_difference(actual, snapshot)
+        difference = repository_snapshot_difference(root)
         if difference:
             self.fail(difference)
         # Canonical forms are sanity checks, not a shell interpreter.
