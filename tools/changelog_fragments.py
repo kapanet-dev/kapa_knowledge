@@ -39,7 +39,9 @@ def validate_fragment(data: bytes) -> str:
             continue
         if number > 1 and line.startswith("  ") and line.strip():
             continue
-        raise ValueError(f"line {number}: expected a nonempty '- ' bullet or indented continuation")
+        raise ValueError(
+            f"line {number}: expected a nonempty '- ' bullet or indented continuation"
+        )
     return text
 
 
@@ -58,7 +60,9 @@ def read_fragments(directory: Path) -> tuple[list[tuple[Path, str]], list[str]]:
             continue
         try:
             if not FRAGMENT_NAME.fullmatch(path.name):
-                raise ValueError("expected <slug>.md (1–80 lowercase letters, digits, '.', '_' or '-')")
+                raise ValueError(
+                    "expected <slug>.md (1–80 lowercase letters, digits, '.', '_' or '-')"
+                )
             info = path.lstat()
             if not stat.S_ISREG(info.st_mode) or is_link(info):
                 raise ValueError("expected a regular file, not a link")
@@ -112,8 +116,11 @@ def markdown_lines(lines: list[bytes]) -> Iterator[tuple[int, bytes]]:
 def insert_bullets(changelog: bytes, bullets: bytes) -> bytes:
     lines = changelog.splitlines(keepends=True)
     visible = list(markdown_lines(lines))
-    headings = [index for index, line in visible if line.lstrip(b" ") == UNRELEASED
-                and not line.startswith(b"    ")]
+    headings = [
+        index
+        for index, line in visible
+        if line.lstrip(b" ") == UNRELEASED and not line.startswith(b"    ")
+    ]
     if len(headings) != 1:
         raise ValueError("CHANGELOG.md: expected exactly one '## [Unreleased]' heading")
     if not bullets:
@@ -166,8 +173,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_mutually_exclusive_group(required=True)
     command.add_argument("--check", action="store_true", help="validate fragments")
-    command.add_argument("--preview", action="store_true", help="print the assembled bullets")
-    command.add_argument("--collect", action="store_true", help="append bullets to Unreleased and remove fragments")
+    command.add_argument(
+        "--preview", action="store_true", help="print the assembled bullets"
+    )
+    command.add_argument(
+        "--collect",
+        action="store_true",
+        help="append bullets to Unreleased and remove fragments",
+    )
     args = parser.parse_args()
 
     try:
@@ -192,7 +205,9 @@ def main() -> int:
         if not fragments:
             print("No changelog fragments to collect.")
             return 0
-        with staged_files([path], remove=[p for p, _ in fragments], preserve_mode=True) as staged:
+        with staged_files(
+            [path], remove=[p for p, _ in fragments], preserve_mode=True
+        ) as staged:
             safe_write_bytes(staged[path], updated)
         print(f"Collected {len(fragments)} changelog fragment(s) into Unreleased.")
     except (OSError, ValueError) as error:

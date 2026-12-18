@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Find the LAW_OC environment value in Git working files, without disclosing it."""
+
 import argparse
 import base64
 import os
@@ -27,47 +28,54 @@ def value_needles(value):
     """Derive shared byte needles from an explicitly selected credential."""
     if value is None:
         return None
-    if len(value) < 4 or value == '***':
-        raise ScanError('LAW_OC is invalid (expected an unmasked value of 4+ characters).')
+    if len(value) < 4 or value == "***":
+        raise ScanError(
+            "LAW_OC is invalid (expected an unmasked value of 4+ characters)."
+        )
     try:
-        raw = value.encode('utf-8')
+        raw = value.encode("utf-8")
         needles = [
-            ('utf-8', raw),
-            ('url-quote', quote(value, safe='').encode('ascii')),
-            ('url-quote-plus', quote_plus(value, safe='').encode('ascii')),
-            ('utf-16-le', value.encode('utf-16-le')),
-            ('utf-16-be', value.encode('utf-16-be')),
-            ('hex-lower', raw.hex().encode('ascii')),
-            ('hex-upper', raw.hex().upper().encode('ascii')),
+            ("utf-8", raw),
+            ("url-quote", quote(value, safe="").encode("ascii")),
+            ("url-quote-plus", quote_plus(value, safe="").encode("ascii")),
+            ("utf-16-le", value.encode("utf-16-le")),
+            ("utf-16-be", value.encode("utf-16-be")),
+            ("hex-lower", raw.hex().encode("ascii")),
+            ("hex-upper", raw.hex().upper().encode("ascii")),
         ]
     except UnicodeError:
-        raise ScanError('LAW_OC cannot be encoded.') from None
-    for name, encode in (('base64', base64.b64encode), ('base64url', base64.urlsafe_b64encode)):
+        raise ScanError("LAW_OC cannot be encoded.") from None
+    for name, encode in (
+        ("base64", base64.b64encode),
+        ("base64url", base64.urlsafe_b64encode),
+    ):
         full = encode(raw)
-        needles.append((f'{name}-full', full))
-        needles.append((f'{name}-full-unpadded', full.rstrip(b'=')))
+        needles.append((f"{name}-full", full))
+        needles.append((f"{name}-full-unpadded", full.rstrip(b"=")))
         for offset in range(3):
             # Keep only sextets wholly contained in the key. The first/last
             # sextet may also encode neighbouring bytes in a larger blob.
             start = (offset * 8 + 5) // 6
             end = ((offset + len(raw)) * 8) // 6
-            needle = encode(b'\0' * offset + raw)[start:end]
+            needle = encode(b"\0" * offset + raw)[start:end]
             if len(needle) >= 8:
-                needles.append((f'{name}-offset-{offset}', needle))
+                needles.append((f"{name}-offset-{offset}", needle))
     return needles
 
 
 def repository_files(root, *, worktree=False):
     """Tracked files always count; only literal, read-only Git commands run."""
     try:
-        top = run_git(root, ['rev-parse', '--show-toplevel']).stdout
-        root = Path(os.fsdecode(top).rstrip('\r\n'))
-        tracked = run_git(root, ['ls-files', '-z', '--cached']).stdout
+        top = run_git(root, ["rev-parse", "--show-toplevel"]).stdout
+        root = Path(os.fsdecode(top).rstrip("\r\n"))
+        tracked = run_git(root, ["ls-files", "-z", "--cached"]).stdout
         if worktree:
-            tracked += run_git(root, ['ls-files', '-z', '--others', '--exclude-standard']).stdout
+            tracked += run_git(
+                root, ["ls-files", "-z", "--others", "--exclude-standard"]
+            ).stdout
     except (OSError, subprocess.CalledProcessError):
-        raise ScanError('Cannot enumerate Git working files.') from None
-    return root, sorted(set(os.fsdecode(item) for item in tracked.split(b'\0') if item))
+        raise ScanError("Cannot enumerate Git working files.") from None
+    return root, sorted(set(os.fsdecode(item) for item in tracked.split(b"\0") if item))
 
 
 def matching_encodings(data, needles):
@@ -75,15 +83,17 @@ def matching_encodings(data, needles):
     url_data = base64_data = hex_data = None
     for encoding, needle in needles:
         haystack = data
-        if encoding.startswith('url-'):
+        if encoding.startswith("url-"):
             if url_data is None:
-                url_data = re.sub(rb'%[0-9a-fA-F]{2}', lambda match: match[0].upper(), data)
+                url_data = re.sub(
+                    rb"%[0-9a-fA-F]{2}", lambda match: match[0].upper(), data
+                )
             haystack = url_data
-        elif encoding.startswith('base64'):
+        elif encoding.startswith("base64"):
             if base64_data is None:
-                base64_data = data.translate(None, b'\r\n \t')
+                base64_data = data.translate(None, b"\r\n \t")
             haystack = base64_data
-        elif encoding.startswith('hex-'):
+        elif encoding.startswith("hex-"):
             if hex_data is None:
                 hex_data = data.lower()
             haystack, needle = hex_data, needle.lower()
@@ -102,9 +112,13 @@ def redact_diagnostic(message, needles=None):
         try:
             needles = value_needles(selected_key())
         except ScanError:
-            return '[redacted]'
-    data = message.encode('utf-8', errors='surrogatepass')
-    return '[redacted]' if needles and next(matching_encodings(data, needles), None) else message
+            return "[redacted]"
+    data = message.encode("utf-8", errors="surrogatepass")
+    return (
+        "[redacted]"
+        if needles and next(matching_encodings(data, needles), None)
+        else message
+    )
 
 
 def scan(root, *, worktree=False, needles=None):
@@ -121,8 +135,10 @@ def scan(root, *, worktree=False, needles=None):
     matches = []
     for relative in paths:
         pathname_encodings = list(matching_encodings(os.fsencode(relative), needles))
-        safe_path = '[redacted path]' if pathname_encodings else ascii(relative)
-        matches.extend((safe_path, f'{encoding} (pathname)') for encoding in pathname_encodings)
+        safe_path = "[redacted path]" if pathname_encodings else ascii(relative)
+        matches.extend(
+            (safe_path, f"{encoding} (pathname)") for encoding in pathname_encodings
+        )
         path = root / relative
         try:
             if path.is_symlink():
@@ -134,28 +150,34 @@ def scan(root, *, worktree=False, needles=None):
         except FileNotFoundError:
             continue  # Tracked deletion in this working tree.
         except OSError:
-            raise ScanError(f'{safe_path}: cannot read file.') from None
-        matches.extend((safe_path, encoding) for encoding in matching_encodings(data, needles))
+            raise ScanError(f"{safe_path}: cannot read file.") from None
+        matches.extend(
+            (safe_path, encoding) for encoding in matching_encodings(data, needles)
+        )
     return matches
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--require', action='store_true', help='fail if LAW_OC is unavailable')
-    parser.add_argument('--worktree', action='store_true', help='include untracked, non-ignored files')
+    parser.add_argument(
+        "--require", action="store_true", help="fail if LAW_OC is unavailable"
+    )
+    parser.add_argument(
+        "--worktree", action="store_true", help="include untracked, non-ignored files"
+    )
     args = parser.parse_args(argv)
     try:
         matches = scan(Path.cwd(), worktree=args.worktree)
     except ScanError as exc:
-        print(f'ERROR: {exc}')
+        print(f"ERROR: {exc}")
         return 2
     if matches is None:
-        print('NOTICE: LAW_OC is unset or empty; credential scan skipped.')
+        print("NOTICE: LAW_OC is unset or empty; credential scan skipped.")
         return 2 if args.require else 0
     for path, encoding in matches:
-        print(f'{path}: {encoding}')
+        print(f"{path}: {encoding}")
     return 1 if matches else 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

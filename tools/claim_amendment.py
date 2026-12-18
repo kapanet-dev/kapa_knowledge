@@ -4,6 +4,7 @@
 Paragraph IDs must be fully qualified kapa_skills references. The caller
 supplies applicability findings, including any transitional-rule uncertainty.
 """
+
 from dataclasses import dataclass
 from datetime import date
 from typing import Iterable, Literal
@@ -49,8 +50,15 @@ def preview(change: Amendment, links: Iterable[ClaimLink]) -> tuple[Review, ...]
 
     items = []
     for link in dict.fromkeys(links):
-        if not all(s.strip() for s in (link.claim_revision, link.relation_revision,
-                                      link.paragraph, link.source_revision)):
+        if not all(
+            s.strip()
+            for s in (
+                link.claim_revision,
+                link.relation_revision,
+                link.paragraph,
+                link.source_revision,
+            )
+        ):
             raise ValueError("missing claim link identifier")
         if (link.paragraph, link.source_revision) != (change.paragraph, change.before):
             continue
