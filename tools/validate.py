@@ -27,6 +27,7 @@ from common import (
     dependency_bytes,
 )
 import secret_scan
+from collection_history import load_history
 from markdown_context import body, prose as markdown_prose, has_command
 from material_contracts import (
     CATALOG,
@@ -693,6 +694,14 @@ def validate(root=ROOT):
             raise ValueError("candidate contract: input read error")
         return text
 
+    historical_files, historical_discovery = {}, {}
+    if (root / "catalogs/history").exists():
+        try:
+            historical_files, historical_discovery = load_history(
+                root, read_input_bytes
+            )
+        except Exception:
+            err("Invalid collection history or archived evidence")
     index, sibling, commit = {}, None, None
     try:
         index, sibling, commit = load_index(
@@ -829,6 +838,7 @@ def validate(root=ROOT):
                     candidates = candidate_file(root, path, read_text=candidate_text)
                     if index and any(
                         row["article"] not in index.get("articles", {})
+                        and row["article"] not in historical_files.get(rel, ())
                         for row in candidates
                     ):
                         err(f"{rel}: candidate article missing from pinned index")
@@ -1563,9 +1573,13 @@ def validate(root=ROOT):
             for ref in value if isinstance(value, list) else [value]:
                 if ref != "unknown":
                     reference(ref)
+        archived = historical_discovery.get(ident)
+        if archived and fm.get("found_via") != archived[0]:
+            err(ident + ": historical discovery evidence changed")
         for via in fm.get("found_via", []):
             if isinstance(via, dict) and "article" in via:
-                reference(via["article"])
+                if not archived or via["article"] not in archived[1]:
+                    reference(via["article"])
         for ref in re.findall(r"`(" + PATTERN + r")`", text):
             reference(ref)
     ids = set()

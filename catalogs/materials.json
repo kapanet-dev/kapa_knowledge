@@ -1,6 +1,6 @@
 {
   "catalog_type": "unpublished-evidence",
-  "dependency_commit": "ad46a7271e754162fcca0507d25bbcb77f4a16fd",
+  "dependency_commit": "e0ec78ef9916fef441ee034053eaafc9330809e1",
   "historical_case_annotations": [
     {
       "applicability_status": "unverified",
@@ -1268,7 +1268,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129802",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "05909",
         "ancYd": "19990208",
@@ -1297,7 +1297,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129822",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "05454",
         "ancYd": "19971213",
@@ -1326,7 +1326,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129823",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "05109",
         "ancYd": "19951229",
@@ -1355,7 +1355,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129824",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "04483",
         "ancYd": "19911231",
@@ -1384,7 +1384,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129803",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "04231",
         "ancYd": "19900407",
@@ -1413,7 +1413,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129804",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "04120",
         "ancYd": "19890401",
@@ -1442,7 +1442,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129805",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "03534",
         "ancYd": "19811231",
@@ -1471,7 +1471,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129806",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "02293",
         "ancYd": "19710119",
@@ -1500,7 +1500,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129825",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "01312",
         "ancYd": "19630402",
@@ -1529,7 +1529,7 @@
       "evidence_file": "runs/pilot/predecessor-versions-research.json",
       "evidence_sha256": "0433544362247ff770e82e003b679bb3563e4d6081acf6f4e34fcd0adb0009c0",
       "id": "law/009295@129807",
-      "metadata_sha256": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+      "metadata_sha256": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
       "source_assertion": {
         "ancNo": "00965",
         "ancYd": "19620115",
