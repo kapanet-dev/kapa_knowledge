@@ -59,6 +59,10 @@ jobs:
         run: python -I -B tools/secret_scan.py --worktree
       - name: Reject tracked symlinks and gitlinks
         run: python -I -B tools/validate.py --check-links
+      - name: Install pinned Ruff
+        run: python -I -B -m pip --isolated install --no-cache-dir --no-deps ruff==0.14.10
+      - name: Lint and check formatting of all tracked Python
+        run: bash .github/ci/ruff.sh
       - name: Select checks from changed paths
         id: changes
         if: needs.changes.result != 'success' || needs.changes.outputs.whitespace_base == ''
