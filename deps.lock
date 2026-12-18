@@ -1,19 +1,19 @@
 {
   "kapa_skills": {
     "repo": "kapanet-dev/kapa_skills",
-    "commit": "ad46a7271e754162fcca0507d25bbcb77f4a16fd",
+    "commit": "e0ec78ef9916fef441ee034053eaafc9330809e1",
     "vendor": {
-      "commit": "ad46a7271e754162fcca0507d25bbcb77f4a16fd",
+      "commit": "e0ec78ef9916fef441ee034053eaafc9330809e1",
       "files": {
-        "docs/law-index.json": "5bf49acb049f17c47fba4cbd22c5e791b4377650033e1220423edbe1a490a110",
+        "docs/law-index.json": "054e37491b940fec4f3c4e2c75d6ac30ff7b4a0f12bb6940985420f5a55708e1",
         "sources/laws/appraisal-act/versions/act.json": "e89402f02c5903365df4b6b5201df3da76c8c1089ac8246b39718bbd9de41fb5",
         "sources/laws/appraisal-act/versions/appraisal-rule.json": "7cc806a949361e327fb0b891737cd6ec6425ecea527ebb5d8e7bf820eb9cb716",
         "sources/laws/appraisal-act/versions/decree.json": "dc5c32c60fccf2e66e39bebcd6d324a3bf729a94f7194262f1f40c2142f7cb33",
         "sources/laws/appraisal-act/versions/rule.json": "63e758e3abe4194765018aa25300532b2c3e495fe44d5a03b291fdcd739eb459",
-        "sources/laws/land-compensation-act/versions/act.json": "164172169cacab9692abb207019c89d6cb847cfe8f9131bf83c5f30708dbfa5d",
+        "sources/laws/land-compensation-act/versions/act.json": "6d1d65798d5e032277d8a28c2794b2d8bb2918dbe155a7b262391b8eebc832e7",
         "sources/laws/land-compensation-act/versions/decree.json": "ed3c56eee2a6487ef81874a07069419554e5d21a77f5e40f7313f495455837bd",
         "sources/laws/land-compensation-act/versions/rule.json": "70d4d8606da83e073b0b1a5fff3d76365278d268d84ada7ed0abed1f5a6a20ef",
-        "sources/laws/national-land-planning-act/versions/act.json": "1e124ba2387cc843b52beaad0fc1b7c63f488cb3567473fe7fe3e339dc77686a",
+        "sources/laws/national-land-planning-act/versions/act.json": "cef3fb199ebab592b766c8bb2040748ba9e87ab71535c2bb4d202a342d34799d",
         "sources/laws/national-land-planning-act/versions/decree.json": "fccc661bddb0519b8f4489cd7546330573af50e62df209cf201dabe0f84f8e93",
         "sources/laws/national-land-planning-act/versions/rule.json": "a8bdb19bc6210e118e99a3f2976ea259073ec4abdcdddecf5856cd1faaf38ce7",
         "sources/laws/price-disclosure-act/versions/act.json": "af0b1dbf1f9f9b3e3781fcc1b0505eebede0a61c955e89ff015824aadcaf0ed7",

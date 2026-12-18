@@ -1,7 +1,7 @@
 {
  "lsId": "009295",
  "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-19",
  "versions": [
   {
    "lsiSeq": "286797",
@@ -28,7 +28,7 @@
    "ancNo": "21810",
    "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "289333",
@@ -37,7 +37,7 @@
    "ancNo": "21901",
    "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
    "kind": "타법개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "286903",
