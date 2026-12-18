@@ -7,11 +7,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from common import run_cli
-from doc_snapshot import document_snapshot, load_snapshot, snapshot_difference
+from doc_snapshot import document_snapshot, repository_snapshot_difference
 
 
 def main(root=ROOT):
-    difference = snapshot_difference(document_snapshot(root), load_snapshot(root))
+    difference = repository_snapshot_difference(root)
     if difference:
         print(difference)
         return 1

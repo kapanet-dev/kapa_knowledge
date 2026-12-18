@@ -7,11 +7,13 @@
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_knowledge)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_knowledge)
 
-감정평가 법률 지식 지도. 공개 가능한 저장소로 운영하며 판례·법령해석·유권해석과 실무 쟁점을 kapa_skills의 조문·실무기준·업무 스킬에 연결한다. 법령은 복제하지 않는다.
+감정평가 법률 지식 지도에서 **판례·법령해석·유권해석과 검토 이력**을 실무 쟁점별로 찾을 수 있습니다. 법령·실무기준은 계약 ID로 연결합니다.
 
-[kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+- [kapa_skills](https://github.com/kapanet-dev/kapa_skills)에서 법령·실무기준 원문과 판본, 업무 스킬을 확인하세요.
+- [kapa_exam](https://github.com/kapanet-dev/kapa_exam)에서 시험 기출을 찾을 수 있습니다.
+- AI 클라이언트 설치와 연결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)를 따르세요.
 
-이 저장소는 **판례·해석과 쟁점 지도, 그 검토 이력**을 담당한다. 법령·실무기준 원문과 판본은 [kapa_skills](https://github.com/kapanet-dev/kapa_skills), 시험 기출은 [kapa_exam](https://github.com/kapanet-dev/kapa_exam), AI 클라이언트 연결·설치는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 각각 한 곳만 관리한다.
+[KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
 
 ## 시작
 
