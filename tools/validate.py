@@ -569,6 +569,15 @@ SUMMARY_FIELDS = {
 }
 
 
+def exposure_message(encoding):
+    """Return only fixed diagnostics, never scanner metadata or input fragments."""
+    if encoding == "utf-8":
+        return "LAW_OC exposure (utf-8)"
+    if encoding.endswith(" (pathname)"):
+        return "[redacted path]: LAW_OC exposure"
+    return "LAW_OC exposure"
+
+
 def validate(root=ROOT):
     errors, warnings = [], []
     try:
@@ -589,10 +598,10 @@ def validate(root=ROOT):
     # Match the later read set, including non-ignored untracked inputs.
     if secret_needles:
         try:
-            for path, encoding in (
+            for _, encoding in (
                 secret_scan.scan(root, worktree=True, needles=secret_needles) or []
             ):
-                err(f"{path}: LAW_OC exposure ({encoding})")
+                err(exposure_message(encoding))
         except secret_scan.ScanError as exc:
             err(str(exc))
         if errors:
@@ -632,14 +641,12 @@ def validate(root=ROOT):
             secret_scan.matching_encodings(data, secret_needles)
         )
         if encodings:
-            safe_path = (
-                "[redacted path]"
-                if path_encodings
-                else ascii(relative.as_posix())
-                if relative is not None
-                else "[external input]"
-            )
-            err(f"{safe_path}: LAW_OC exposure ({encodings[0]})")
+            if path_encodings:
+                err("[redacted path]: LAW_OC exposure")
+            elif relative is None:
+                err("[external input]: LAW_OC exposure")
+            else:
+                err(exposure_message(encodings[0]))
             secret_exposure = True
             raise secret_scan.ScanError("Credential-bearing input was not parsed.")
 

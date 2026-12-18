@@ -632,6 +632,29 @@ class SecretScanTests(unittest.TestCase):
         ):
             self.assertEqual(secret_scan.scan(self.root, worktree=True), [])
 
+    def test_validator_never_echoes_scan_metadata(self):
+        # These fragments are not the selected key. Redaction alone cannot
+        # prevent an untrusted label or filename from forging another log line.
+        matches = [
+            ("private-name", "utf-8"),
+            ("private-name", "untrusted-label\nforged"),
+            ("private-name", "untrusted-label (pathname)"),
+        ]
+        with (
+            patch.dict(os.environ, self.env),
+            patch.object(secret_scan, "scan", return_value=matches),
+        ):
+            errors, warnings, count = validate.validate(self.root)
+        self.assertEqual(
+            errors,
+            [
+                "LAW_OC exposure (utf-8)",
+                "LAW_OC exposure",
+                "[redacted path]: LAW_OC exposure",
+            ],
+        )
+        self.assertEqual((warnings, count), ([], 0))
+
     def test_validator_calls_value_scan_and_rejects_match(self):
         from tools.test_tools import fixture
 
