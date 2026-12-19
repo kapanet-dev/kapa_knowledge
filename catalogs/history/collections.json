@@ -1,0 +1,108 @@
+[
+  {
+    "article": "law/009295@289333#a70",
+    "candidates": {
+      "sources/candidates/article-2026-11-08-2.jsonl": "7310bf29acf043bad0da448c9b8a8f6baa9e7a377bbeae46dc1276cd73c9d753",
+      "sources/candidates/article-2026-11-08-4.jsonl": "526a90b395e2036ba5b528fa67786c19cca0cc99ad630949cc2a8b30aa318bdd",
+      "sources/candidates/article-2026-11-08-6.jsonl": "526a90b395e2036ba5b528fa67786c19cca0cc99ad630949cc2a8b30aa318bdd"
+    },
+    "commit": "536356823d43e867d426ba5eb5c6407ca64199cd",
+    "found_via": {
+      "case/대법원/2008두22129": [
+        {
+          "date": "2026-11-08",
+          "path": "api-service",
+          "query": "136387"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5-exact",
+          "query": "\"미불용지\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5-exact",
+          "query": "\"종전의 공익사업\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5-exact",
+          "query": "\"보상금이 지급되지 아니한 토지\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "2006두11507"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "2007누841"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "2007두25237"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "2008두22129"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "92누17259"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5",
+          "query": "미불용지"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5",
+          "query": "종전의 공익사업"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P5",
+          "query": "보상금이 지급되지 아니한 토지"
+        },
+        {
+          "article": "law/009471@261727#a25",
+          "date": "2026-11-08",
+          "path": "P1"
+        },
+        {
+          "article": "law/009295@289333#a70",
+          "date": "2026-11-08",
+          "path": "P1"
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "\"2006두11507\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "\"2007두25237\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P3",
+          "query": "\"92누17259\""
+        },
+        {
+          "date": "2026-11-08",
+          "path": "P4",
+          "query": "\"92누17259\""
+        }
+      ]
+    },
+    "index_sha256": "994af451f6a8dc9d6dfb713ed63dc0ef051174e17cf5efda60168af91c723eb5",
+    "knowledge": "90fb7828fa4f3c5b1998fe959e8d1c004558a1bd",
+    "repository": "pacappkor/kapa_skills"
+  }
+]

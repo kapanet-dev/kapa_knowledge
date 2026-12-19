@@ -7,11 +7,13 @@
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_knowledge)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_knowledge/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_knowledge)
 
-감정평가 법률 지식 지도. 공개 가능한 저장소로 운영하며 판례·법령해석·유권해석과 실무 쟁점을 kapa_skills의 조문·실무기준·업무 스킬에 연결한다. 법령은 복제하지 않는다.
+감정평가 법률 지식 지도에서 **판례·법령해석·유권해석과 검토 이력**을 실무 쟁점별로 찾을 수 있습니다. 법령·실무기준은 계약 ID로 연결합니다.
 
-[kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+- [kapa_skills](https://github.com/kapanet-dev/kapa_skills)에서 법령·실무기준 원문과 판본, 업무 스킬을 확인하세요.
+- [kapa_exam](https://github.com/kapanet-dev/kapa_exam)에서 시험 기출을 찾을 수 있습니다.
+- AI 클라이언트 설치와 연결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)를 따르세요.
 
-이 저장소는 **판례·해석과 쟁점 지도, 그 검토 이력**을 담당한다. 법령·실무기준 원문과 판본은 [kapa_skills](https://github.com/kapanet-dev/kapa_skills), 시험 기출은 [kapa_exam](https://github.com/kapanet-dev/kapa_exam), AI 클라이언트 연결·설치는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 각각 한 곳만 관리한다.
+[KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
 
 ## 시작
 
@@ -85,3 +87,9 @@ GitHub Actions는 모든 PR·푸시·수동 실행에 secret-free `offline-check
 ## 변경과 권리
 
 [CHANGELOG](CHANGELOG.md), [릴리스 규칙](docs/RELEASING.md), [NOTICE](NOTICE.md), [LICENSE](LICENSE)를 따른다. 자체 작성물의 라이선스는 AGPL-3.0-only이며 제3자 자료의 권리는 NOTICE를 따른다. 공개 배포 시 자료별 개인정보·배포 권리를 별도로 확인한다. 보안 신고는 [SECURITY](SECURITY.md)를 따른다.
+
+## 실무기준과 법령에서 자료 찾기
+
+[실무기준 목차와 법령별 자료](docs/NAVIGATION.md)는 `deps.lock`으로 고정한 kapa_skills의 `docs/law-index.json`을 따른다. 법령·실무기준 원문과 분류 정본은 Skills가 관리한다. 장 ID가 없어도 실무기준 번호군을 표시하고, 법령은 컬렉션과 법령 ID로 묶어 연결 조문이 없어도 남긴다. Knowledge는 쟁점의 articles·standards와 relations/relations.jsonl을 관리한다. 같은 자료와 조문 사이의 관계 유형은 한 줄에 모은다.
+
+정본 변경은 갱신 규칙에 따라 고정판을 먼저 검토한다. 쟁점·관계 또는 고정판이 바뀌면 [갱신 절차](rules/knowledge-update-maintenance/SKILL.md#분류-목차-재생성)에 따라 목차를 다시 만들고 문서 스냅샷과 전체 검증 결과를 확인한다.

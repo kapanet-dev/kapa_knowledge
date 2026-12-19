@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Canonical credential selection shared by API use, masking and diagnostics."""
+
 import os
 from pathlib import Path
 
@@ -8,7 +9,7 @@ _file_selection = None
 
 def environment_key():
     """Return stripped LAW_OC, or None only when it is unset or empty."""
-    value = os.environ.get('LAW_OC')
+    value = os.environ.get("LAW_OC")
     return value.strip() if value else None
 
 
@@ -25,17 +26,19 @@ def selected_key(*, env_only=False, load_file=False):
     if env_only:
         return value
     if value is None:
-        filename = os.environ.get('LAW_OC_FILE') or str(Path(__file__).resolve().parents[2] / 'law_oc.txt')
+        filename = os.environ.get("LAW_OC_FILE") or str(
+            Path(__file__).resolve().parents[2] / "law_oc.txt"
+        )
         if _file_selection is not None and _file_selection[0] == filename:
             value = _file_selection[1]
         elif load_file:
             try:
-                value = Path(filename).read_text(encoding='utf-8-sig').strip()
+                value = Path(filename).read_text(encoding="utf-8-sig").strip()
             except (OSError, UnicodeError):
-                raise RuntimeError('LAW_OC 인증정보를 읽지 못함') from None
-            if not value or '\n' in value:
-                raise RuntimeError('LAW_OC 인증정보 형식 오류')
+                raise RuntimeError("LAW_OC 인증정보를 읽지 못함") from None
+            if not value or "\n" in value:
+                raise RuntimeError("LAW_OC 인증정보 형식 오류")
             _file_selection = (filename, value)
-    if load_file and (not value or '\n' in value):
-        raise RuntimeError('LAW_OC 인증정보 형식 오류')
+    if load_file and (not value or "\n" in value):
+        raise RuntimeError("LAW_OC 인증정보 형식 오류")
     return value

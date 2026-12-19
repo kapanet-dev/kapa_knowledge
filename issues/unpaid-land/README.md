@@ -5,7 +5,7 @@ progress: "candidate"
 reference_status: "unreviewed"
 last_reviewed: null
 found_via: [{"path": "user-request", "query": "미지급용지 초기 역사 조사", "date": "2026-11-08"}]
-articles: ["law/009471@261727#a25", "law/009295@289333#a70"]
+articles: ["law/009471@261727#a25", "law/009295@286797#a70"]
 standards: ["apps@2100000229230#810-6.2.3"]
 skills: ["skill/lca-land-compensation", "skill/overlay-compensation-land-acquisition"]
 provenance: {"id": "machine", "title": "machine", "progress": "machine", "reference_status": "machine", "last_reviewed": "machine", "found_via": "machine", "articles": "machine", "standards": "machine", "skills": "machine"}
@@ -114,7 +114,7 @@ provenance: {"id": "machine", "title": "machine", "progress": "machine", "refere
 ## 적용 판본과 관계의 주의사항 [analysis]
 
 - 공특법 시행규칙 제6조제7항 등 전신 규정은 판결 원문에서 확인되지만 **공특법 전신 판본의 계약 ID는 미해결**이다. 판결일이나 현행 조문 ID로 당시 적용판본을 대체하지 않는다.
-- 현행 연결은 `law/009471@261727#a25`, `law/009295@289333#a70`, 실무기준은 `apps@2100000229230#810-6.2.3`이다. 이는 과거 판례의 적용판본 확정 표시가 아니다. 업무 연결은 `skill/lca-land-compensation`, `skill/overlay-compensation-land-acquisition`이다.
+- 현행 연결은 `law/009471@261727#a25`, `law/009295@286797#a70`, 실무기준은 `apps@2100000229230#810-6.2.3`이다. 이는 과거 판례의 적용판본 확정 표시가 아니다. 업무 연결은 `skill/lca-land-compensation`, `skill/overlay-compensation-land-acquisition`이다.
 - 2011누21234와 2023다295442는 제25조 평가의 직접 근거로 사용하지 않는다. 98두7770의 92누4833 구별은 판례 변경이 아니며, 2012구합875의 일부 항소심 취소는 다른 사업 개발이익 쟁점과 나누어 읽는다.
 - 국토교통부 1552·3609·5599와 2008두22129의 연결은 요건 입증을 생략할 때의 충돌 후보일 뿐 확정 충돌이 아니다. 26-0385가 기존 부처 회신을 명시적으로 대체했다는 근거도 없다.
 - 국토교통부 1730·308의 회신일 충돌, 미수집 자료와 하급심 후속 결과는 추가 확인 대상이다. 오래되었다는 이유만으로 폐기 상태를 부여하지 않는다.

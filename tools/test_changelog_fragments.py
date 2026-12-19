@@ -14,9 +14,17 @@ TOOL = Path(__file__).with_name("changelog_fragments.py").resolve()
 
 class ChangelogFragmentsTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(self.enterContext(tempfile.TemporaryDirectory(dir=os.environ.get("KK_TEST_TMP"))))
-        self.env = {name: value for name, value in os.environ.items()
-                    if name.upper() not in {"LAW_OC", "LAW_OC_FILE"} and not name.upper().startswith("GIT_")}
+        self.root = Path(
+            self.enterContext(
+                tempfile.TemporaryDirectory(dir=os.environ.get("KK_TEST_TMP"))
+            )
+        )
+        self.env = {
+            name: value
+            for name, value in os.environ.items()
+            if name.upper() not in {"LAW_OC", "LAW_OC_FILE"}
+            and not name.upper().startswith("GIT_")
+        }
         self.git("init", "--quiet")
         self.changes = self.root / "changes"
         self.changes.mkdir()
@@ -24,14 +32,21 @@ class ChangelogFragmentsTest(unittest.TestCase):
 
     def git(self, *args, input=None):
         return subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", *args], cwd=self.root,
-            env=self.env, input=input, capture_output=True, check=True, timeout=10,
+            ["git", "-c", "core.fsmonitor=false", *args],
+            cwd=self.root,
+            env=self.env,
+            input=input,
+            capture_output=True,
+            check=True,
+            timeout=10,
         ).stdout.strip()
 
     def run_tool(self, *args, **environment):
         return subprocess.run(
             [sys.executable, "-I", "-B", str(TOOL), *args],
-            cwd=self.root, capture_output=True, timeout=10,
+            cwd=self.root,
+            capture_output=True,
+            timeout=10,
             env={**self.env, "KK_ROOT": str(self.root), **environment},
         )
 
@@ -63,12 +78,16 @@ class ChangelogFragmentsTest(unittest.TestCase):
     def test_preview_orders_files_and_ignores_readme(self):
         (self.changes / "README.md").write_bytes(b"# Ignored\r\n")
         (self.changes / "z-last.md").write_bytes("- 마지막".encode("utf-8"))
-        (self.changes / ("0" + "a" * 79 + ".md")).write_bytes(b"- First\n  Continued\n- Second\n")
+        (self.changes / ("0" + "a" * 79 + ".md")).write_bytes(
+            b"- First\n  Continued\n- Second\n"
+        )
         check = self.run_tool("--check")
         self.assertEqual(check.returncode, 0, check.stderr)
         preview = self.run_tool("--preview")
         self.assertEqual(preview.returncode, 0, preview.stderr)
-        self.assertEqual(preview.stdout, "- First\n  Continued\n- Second\n- 마지막\n".encode("utf-8"))
+        self.assertEqual(
+            preview.stdout, "- First\n  Continued\n- Second\n- 마지막\n".encode("utf-8")
+        )
         self.assertEqual(len(list(self.changes.iterdir())), 3)
         self.assertFalse(self.changelog.exists())
 
@@ -76,13 +95,20 @@ class ChangelogFragmentsTest(unittest.TestCase):
         synthetic = "fragment-fixture-value"
         (self.changes / "one.md").write_text(f"- {synthetic}", encoding="utf-8")
         preview = self.run_tool("--preview", LAW_OC=synthetic)
-        self.assertEqual((preview.returncode, preview.stdout, preview.stderr), (0, b"[redacted]", b""))
+        self.assertEqual(
+            (preview.returncode, preview.stdout, preview.stderr),
+            (0, b"[redacted]", b""),
+        )
         (self.changes / f"{synthetic}.md").write_bytes(b"invalid")
         check = self.run_tool("--check", LAW_OC=synthetic)
-        self.assertEqual((check.returncode, check.stdout, check.stderr), (1, b"", b"[redacted]"))
+        self.assertEqual(
+            (check.returncode, check.stdout, check.stderr), (1, b"", b"[redacted]")
+        )
 
     def test_collect_appends_to_list_preserving_bytes_and_removes_only_fragments(self):
-        before = "# 변경 기록\r\n\r\n## [Unreleased]\r\n\r\n- 기존  \r\n  계속\r\n".encode()
+        before = (
+            "# 변경 기록\r\n\r\n## [Unreleased]\r\n\r\n- 기존  \r\n  계속\r\n".encode()
+        )
         after = b"\r\n[link]: /somewhere\r\n\r\n## [0.1.0]\n\n- Older release"
         self.changelog.write_bytes(before + after)
         (self.changes / "z-last.md").write_bytes(b"- Last\n")
@@ -139,18 +165,24 @@ class ChangelogFragmentsTest(unittest.TestCase):
                 fragment.write_bytes(b"- New\n")
                 result = self.run_tool("--collect")
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(self.changelog.read_bytes(), before + b"- New\n" + after)
+                self.assertEqual(
+                    self.changelog.read_bytes(), before + b"- New\n" + after
+                )
 
     def test_collect_rejects_tracked_links_before_touching_changelog_or_fragments(self):
         original = b"## [Unreleased]\n\n- Existing\n"
         self.changelog.write_bytes(original)
         fragment = self.changes / "one.md"
         fragment.write_bytes(b"- New\n")
-        oid = self.git("hash-object", "-w", "--stdin", input=b"fixture-only").decode("ascii")
+        oid = self.git("hash-object", "-w", "--stdin", input=b"fixture-only").decode(
+            "ascii"
+        )
         # Use index metadata so the test does not need symlink privileges or a submodule checkout.
         for mode, kind in [("120000", "symlinks"), ("160000", "gitlinks")]:
             with self.subTest(mode=mode):
-                self.git("update-index", "--add", "--cacheinfo", f"{mode},{oid},elsewhere")
+                self.git(
+                    "update-index", "--add", "--cacheinfo", f"{mode},{oid},elsewhere"
+                )
                 result = self.run_tool("--collect")
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertIn(f"tracked {kind} are not allowed".encode(), result.stderr)
@@ -187,7 +219,9 @@ class ChangelogFragmentsTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn(b"changes/bad.md:", result.stderr)
         self.assertEqual(self.changelog.read_bytes(), original)
-        self.assertEqual(sorted(path.name for path in self.changes.iterdir()), ["bad.md", "good.md"])
+        self.assertEqual(
+            sorted(path.name for path in self.changes.iterdir()), ["bad.md", "good.md"]
+        )
 
 
 if __name__ == "__main__":

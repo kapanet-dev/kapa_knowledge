@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Regression examples for docs/CLAIM-AMENDMENT.md."""
+
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -11,18 +12,33 @@ from claim_amendment import Amendment, ClaimLink, Review, preview
 
 
 CHANGE = Amendment("law/5/1", "A", "B", date(2026, 1, 1))
-LIMIT = ClaimLink("C1:v3", "R1:v2", "law/5/1", "A", "counterevidence",
-                  "X", date(2026, 2, 1))
+LIMIT = ClaimLink(
+    "C1:v3", "R1:v2", "law/5/1", "A", "counterevidence", "X", date(2026, 2, 1)
+)
 
 
 class PreviewTests(unittest.TestCase):
     def test_example_and_repeatability(self):
-        support = replace(LIMIT, paragraph="law/5/2", role="support",
-                          relation_revision="R2:v1", condition="")
-        background = replace(LIMIT, claim_revision="C2:v1", role="background",
-                             relation_revision="R3:v1", condition="")
-        links = [support, LIMIT, background,
-                 replace(support, claim_revision="C2:v1", relation_revision="R4:v1")]
+        support = replace(
+            LIMIT,
+            paragraph="law/5/2",
+            role="support",
+            relation_revision="R2:v1",
+            condition="",
+        )
+        background = replace(
+            LIMIT,
+            claim_revision="C2:v1",
+            role="background",
+            relation_revision="R3:v1",
+            condition="",
+        )
+        links = [
+            support,
+            LIMIT,
+            background,
+            replace(support, claim_revision="C2:v1", relation_revision="R4:v1"),
+        ]
         original = links.copy()
         for _ in range(2):
             self.assertEqual(preview(CHANGE, links), (Review(LIMIT, CHANGE, None),))
@@ -36,10 +52,13 @@ class PreviewTests(unittest.TestCase):
     def test_holds(self):
         pending = replace(LIMIT, uncertainty="transitional rule unresolved")
         citation = replace(LIMIT, role="unverified-citation", relation_revision="R5:v1")
-        self.assertEqual(preview(CHANGE, [pending, citation]), (
-            Review(pending, CHANGE, pending.uncertainty),
-            Review(citation, CHANGE, "dependency unverified"),
-        ))
+        self.assertEqual(
+            preview(CHANGE, [pending, citation]),
+            (
+                Review(pending, CHANGE, pending.uncertainty),
+                Review(citation, CHANGE, "dependency unverified"),
+            ),
+        )
 
     def test_invalid_contracts(self):
         with self.assertRaises(ValueError):
