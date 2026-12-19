@@ -1,9 +1,9 @@
 {
   "kapa_skills": {
     "repo": "kapanet-dev/kapa_skills",
-    "commit": "e0ec78ef9916fef441ee034053eaafc9330809e1",
+    "commit": "f1160056235604c7fa9f096856633d7a451a99a8",
     "vendor": {
-      "commit": "e0ec78ef9916fef441ee034053eaafc9330809e1",
+      "commit": "f1160056235604c7fa9f096856633d7a451a99a8",
       "files": {
         "docs/law-index.json": "054e37491b940fec4f3c4e2c75d6ac30ff7b4a0f12bb6940985420f5a55708e1",
         "sources/laws/appraisal-act/versions/act.json": "e89402f02c5903365df4b6b5201df3da76c8c1089ac8246b39718bbd9de41fb5",
