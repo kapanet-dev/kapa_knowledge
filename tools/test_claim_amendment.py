@@ -67,3 +67,24 @@ class PreviewTests(unittest.TestCase):
             preview(CHANGE, [replace(LIMIT, relation_revision=" ")])
         with self.assertRaises(ValueError):
             preview(CHANGE, [replace(LIMIT, role="unknown")])
+
+    def test_validate_before_filtering_and_deduplication(self):
+        for fields in ({"after": "A "}, {"before": None}, {"effective": "2026-01-01"}):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                preview(replace(CHANGE, **fields), [])
+        for fields in (
+            {"role": "unknown"},
+            {"condition": []},
+            {"uncertainty": None},
+            {"as_of": None},
+            {"source_revision": " A"},
+            {"claim_revision": 3},
+        ):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                preview(CHANGE, [LIMIT, replace(LIMIT, paragraph="law/5/2", **fields)])
+
+    def test_distinct_conditions_survive_replay(self):
+        other = replace(LIMIT, condition="Y")
+        links = (LIMIT, other, LIMIT)
+        expected = (Review(LIMIT, CHANGE, None), Review(other, CHANGE, None))
+        self.assertEqual(preview(CHANGE, iter(links * 2)), expected)
