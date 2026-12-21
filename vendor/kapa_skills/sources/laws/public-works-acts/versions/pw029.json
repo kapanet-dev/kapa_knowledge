@@ -1,7 +1,7 @@
 {
  "lsId": "012522",
  "name": "공항시설법",
- "fetched": "2026-11-08",
+ "fetched": "2026-12-20",
  "versions": [
   {
    "lsiSeq": "289515",
@@ -19,7 +19,7 @@
    "ancNo": "21811",
    "name": "공항시설법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "current"
   },
   {
    "lsiSeq": "289515",
@@ -28,7 +28,7 @@
    "ancNo": "21896",
    "name": "공항시설법",
    "kind": "일부개정",
-   "status": "scheduled"
+   "status": "past"
   },
   {
    "lsiSeq": "273399",
@@ -37,7 +37,7 @@
    "ancNo": "21037",
    "name": "공항시설법",
    "kind": "일부개정",
-   "status": "current"
+   "status": "past"
   },
   {
    "lsiSeq": "276945",
