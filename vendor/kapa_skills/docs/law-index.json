@@ -405,7 +405,7 @@
    "skill": "laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md",
    "title": "이주대책"
   },
-  "law/001747@280137#a2": {
+  "law/001747@286989#a2": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-movables-securities-accounting/SKILL.md",
    "title": "정의"
@@ -7570,22 +7570,22 @@
    "skill": "laws/appraisal-act/apa-appraisal-report-review/SKILL.md",
    "title": "감정평가 정보체계의 구축ㆍ운용 등"
   },
-  "law/012522@273399#a12": {
+  "law/012522@286979#a12": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "토지등의 수용"
   },
-  "law/012522@273399#a13": {
+  "law/012522@286979#a13": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "토지매수업무 등의 위탁"
   },
-  "law/012522@273399#a34-2": {
+  "law/012522@286979#a34-2": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "장애물의 제거 요구 및 손실보상 등"
   },
-  "law/012522@273399#a56-4": {
+  "law/012522@286979#a56-4": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "협의매수 등"
@@ -8622,10 +8622,10 @@
   "001747": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21182",
-    "ancYd": "20251202",
-    "efYd": "20261203",
-    "lsiSeq": "280137"
+    "ancNo": "21817",
+    "ancYd": "20260616",
+    "efYd": "20261217",
+    "lsiSeq": "286989"
    },
    "level": "motor-vehicle-act",
    "name": "자동차관리법",
@@ -9954,10 +9954,10 @@
   "012522": {
    "collection": "public-works-acts",
    "current": {
-    "ancNo": "21037",
-    "ancYd": "20250826",
-    "efYd": "20260227",
-    "lsiSeq": "273399"
+    "ancNo": "21811",
+    "ancYd": "20260616",
+    "efYd": "20261217",
+    "lsiSeq": "286979"
    },
    "level": "pw029",
    "name": "공항시설법",
