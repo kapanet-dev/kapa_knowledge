@@ -83,3 +83,12 @@ def preview(change: Amendment, links: Iterable[ClaimLink]) -> tuple[Review, ...]
             reason = reason or "dependency unverified"
         items.append(Review(link, change, reason))
     return tuple(items)
+
+
+def merge_preview(
+    existing: Iterable[Review], incoming: Iterable[Review]
+) -> tuple[Review, ...]:
+    """Keep the first occurrence of each complete review without persisting it."""
+    queue = dict.fromkeys(existing)
+    queue.update(dict.fromkeys(incoming))
+    return tuple(queue)

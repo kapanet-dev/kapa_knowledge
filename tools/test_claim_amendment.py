@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Regression examples for docs/CLAIM-AMENDMENT.md."""
 
+from copy import deepcopy
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -8,7 +9,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from claim_amendment import Amendment, ClaimLink, Review, preview
+from claim_amendment import Amendment, ClaimLink, Review, merge_preview, preview
 
 
 CHANGE = Amendment("law/5/1", "A", "B", date(2026, 1, 1))
@@ -88,3 +89,28 @@ class PreviewTests(unittest.TestCase):
         links = (LIMIT, other, LIMIT)
         expected = (Review(LIMIT, CHANGE, None), Review(other, CHANGE, None))
         self.assertEqual(preview(CHANGE, iter(links * 2)), expected)
+
+    def test_merge_replayed_preview_preserves_accepted_revisions(self):
+        accepted = [
+            replace(LIMIT),
+            replace(LIMIT, condition="Y", uncertainty="pending"),
+        ]
+        change = replace(CHANGE)
+        previous = Review(accepted[0], replace(change, after="C"), None)
+        existing = [previous, previous]
+        snapshot = deepcopy((accepted, change, existing))
+
+        first = merge_preview(existing, preview(change, accepted))
+        self.assertEqual(
+            first,
+            (
+                previous,
+                Review(accepted[0], change, None),
+                Review(accepted[1], change, "pending"),
+            ),
+        )
+
+        # Reconstruct the inputs as on a retry, with a different delivery order.
+        retry = preview(replace(change), (replace(link) for link in reversed(accepted)))
+        self.assertEqual(merge_preview(first, retry), first)
+        self.assertEqual((accepted, change, existing), snapshot)
