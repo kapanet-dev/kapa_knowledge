@@ -11,9 +11,9 @@
 
 - [kapa_skills](https://github.com/kapanet-dev/kapa_skills)에서 법령·실무기준 원문과 판본, 업무 스킬을 확인하세요.
 - [kapa_exam](https://github.com/kapanet-dev/kapa_exam)에서 시험 기출을 찾을 수 있습니다.
-- AI 클라이언트 설치와 연결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)를 따르세요.
+- AI 클라이언트 설치와 연결은 [kapa_mcp 안내](https://kapanet.dev/kapa_mcp/)를 따르세요.
 
-[KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+[KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet.dev/)
 
 ## 시작
 
