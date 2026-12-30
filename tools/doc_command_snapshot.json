@@ -1,8 +1,8 @@
 [
   {
     "file": "AGENTS.md",
-    "sha256": "6c9ec5f3d5bca7e98c32623651f1fca9224f2713ff7689498ae223b6d0e2af19",
-    "size": 6015
+    "sha256": "79b5ee4686ba6800a43be7784c60d68daf9d80949b3d19f391fc11091452ee87",
+    "size": 6081
   },
   {
     "file": "CLAUDE.md",
@@ -41,8 +41,8 @@
   },
   {
     "file": "rules/knowledge-reading-rules/SKILL.md",
-    "sha256": "c6548b0dd0b283427a1ce5949a5c70ddb700bec9e47d2cca13ba6e07bb7479ae",
-    "size": 2695
+    "sha256": "d396feece0fbb863ce4d58f91c54cf7a8ca56bbfaa454c3baa436031254d2a84",
+    "size": 3146
   },
   {
     "file": "rules/knowledge-update-maintenance/SKILL.md",
