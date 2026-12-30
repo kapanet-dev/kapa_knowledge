@@ -16,7 +16,7 @@
 - 자동 진행 상태와 근거 있는 참조 상태를 섞지 않는다. 상세는 [SCHEMA](docs/SCHEMA.md).
 - 에이전트가 원문 근거와 검토 모델 ID를 남긴다. 후속 결정이나 오래된 날짜만으로 폐기 상태를 붙이지 않는다.
 - 사용자가 요청할 때만 갱신한다. 자료의 정기 갱신·스케줄은 없다. 예약 실행은 방문·clone 통계 workflow(매일)와 Codex 리뷰 게이트의 상태 재확인(30분 주기)뿐이며 자료를 바꾸지 않는다.
-- 변경은 작업 브랜치와 PR로 반영한다. main 직접 반영 금지. PR마다 [변경 기록 조각](changes/README.md)을 추가한다. 최신 PR head SHA에서 필수 검사와 `codex-review` 통과, Codex 코드·보안 검토 각각의 완료 근거, 미해결 지적·리뷰 스레드 0개를 확인한 뒤 자동 병합(squash)한다.
+- 변경은 작업 브랜치와 PR로 반영한다. main 직접 반영 금지. PR마다 [변경 기록 조각](changes/README.md)을 추가한다. 최신 PR head SHA에서 필수 검사와 CodeQL 및 `codex-review` 통과, Codex 일반 코드 리뷰 완료 근거, 미해결 지적·리뷰 스레드 0개를 확인한 뒤 자동 병합(squash)한다.
 - PR은 의존성 commit을 실제 SHA로 고정한다. WORKTREE는 개발 경고 상태다.
 - 공개 가능한 저장소이며 저장소 가시성을 보안 경계로 삼지 않는다. 인증정보는 GitHub Actions secrets 또는 셸 환경변수로만 전달한다. 개인정보·민감한 사건 정보와 제3자 자료의 공개 권리는 별도 검토한다.
 - 새 코드에 SPDX-License-Identifier: AGPL-3.0-only를 단다. LF를 쓴다.
